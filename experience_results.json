@@ -1,0 +1,20 @@
+{
+  "reactive": {
+    "cases": 400,
+    "mean_notification_delay": 30,
+    "mean_max_update_gap": 110.11,
+    "assumed_calls": 230,
+    "range_coverage": null,
+    "range_count": 0,
+    "midpoint_mae": null
+  },
+  "proactive": {
+    "cases": 400,
+    "mean_notification_delay": 0.9675,
+    "mean_max_update_gap": 29.5475,
+    "assumed_calls": 106,
+    "range_coverage": 0.7865612648221344,
+    "range_count": 253,
+    "midpoint_mae": 19.606719367588934
+  }
+}

@@ -1,0 +1,15 @@
+mixed 42 {'matched': 0, 'true_incidents': 3, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+mixed 43 {'matched': 3, 'true_incidents': 3, 'predicted_incidents': 3, 'coverage': 1.0, 'household_mae': 6.333333333333333, 'eta_mae': 5.744014138739897}
+mixed 44 {'matched': 3, 'true_incidents': 3, 'predicted_incidents': 3, 'coverage': 1.0, 'household_mae': 6.0, 'eta_mae': 1.355926517772815}
+nearby 42 {'matched': 0, 'true_incidents': 2, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+nearby 43 {'matched': 0, 'true_incidents': 2, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+nearby 44 {'matched': 0, 'true_incidents': 2, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+widespread 42 {'matched': 1, 'true_incidents': 1, 'predicted_incidents': 1, 'coverage': 1.0, 'household_mae': 6.0, 'eta_mae': 0.21920724660181268}
+widespread 43 {'matched': 1, 'true_incidents': 1, 'predicted_incidents': 1, 'coverage': 1.0, 'household_mae': 24.0, 'eta_mae': 4.4589748491188965}
+widespread 44 {'matched': 1, 'true_incidents': 1, 'predicted_incidents': 1, 'coverage': 1.0, 'household_mae': 16.0, 'eta_mae': 0.8701965817900641}
+delayed 42 {'matched': 1, 'true_incidents': 3, 'predicted_incidents': 2, 'coverage': 0.3333333333333333, 'household_mae': 2.0, 'eta_mae': 3.0466458393341123}
+delayed 43 {'matched': 2, 'true_incidents': 3, 'predicted_incidents': 4, 'coverage': 0.6666666666666666, 'household_mae': 9.0, 'eta_mae': 6.9864674359335845}
+delayed 44 {'matched': 3, 'true_incidents': 3, 'predicted_incidents': 3, 'coverage': 1.0, 'household_mae': 6.0, 'eta_mae': 1.2384854466861228}
+missing 42 {'matched': 0, 'true_incidents': 3, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+missing 43 {'matched': 3, 'true_incidents': 3, 'predicted_incidents': 3, 'coverage': 1.0, 'household_mae': 6.333333333333333, 'eta_mae': 5.744014138739897}
+missing 44 {'matched': 3, 'true_incidents': 3, 'predicted_incidents': 3, 'coverage': 1.0, 'household_mae': 6.0, 'eta_mae': 1.355926517772815}

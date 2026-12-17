@@ -1,0 +1,15 @@
+mixed 42 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 0.32558139534883723, 'recall': 1.0, 'f1': 0.49122807017543857}, 'merge_rate': 0.6744186046511628, 'split_rate': 0.0}
+mixed 43 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'merge_rate': 0.0, 'split_rate': 0.0}
+mixed 44 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'merge_rate': 0.0, 'split_rate': 0.0}
+nearby 42 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 0.49122807017543857, 'recall': 1.0, 'f1': 0.6588235294117647}, 'merge_rate': 0.5087719298245614, 'split_rate': 0.0}
+nearby 43 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 0.49122807017543857, 'recall': 1.0, 'f1': 0.6588235294117647}, 'merge_rate': 0.5087719298245614, 'split_rate': 0.0}
+nearby 44 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 0.49122807017543857, 'recall': 1.0, 'f1': 0.6588235294117647}, 'merge_rate': 0.5087719298245614, 'split_rate': 0.0}
+widespread 42 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'merge_rate': 0.0, 'split_rate': 0.0}
+widespread 43 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'merge_rate': 0.0, 'split_rate': 0.0}
+widespread 44 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'merge_rate': 0.0, 'split_rate': 0.0}
+delayed 42 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 0.5915492957746479, 'recall': 1.0, 'f1': 0.743362831858407}, 'merge_rate': 0.4084507042253521, 'split_rate': 0.0}
+delayed 43 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 0.8374384236453202, 'f1': 0.9115281501340482}, 'merge_rate': 0.0, 'split_rate': 0.1625615763546798}
+delayed 44 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'merge_rate': 0.0, 'split_rate': 0.0}
+missing 42 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 0.32558139534883723, 'recall': 0.9770114942528736, 'f1': 0.48840549969218144}, 'merge_rate': 0.6744186046511628, 'split_rate': 0.022988505747126436}
+missing 43 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 0.9770114942528736, 'f1': 0.9883720930232558}, 'merge_rate': 0.0, 'split_rate': 0.022988505747126436}
+missing 44 {'detection': {'precision': 1.0, 'recall': 1.0, 'f1': 1.0}, 'grouping': {'precision': 1.0, 'recall': 0.9770114942528736, 'f1': 0.9883720930232558}, 'merge_rate': 0.0, 'split_rate': 0.022988505747126436}

@@ -1,0 +1,698 @@
+{
+  "parameters": {
+    "reporting_rate": 0.5022321428571429,
+    "eta_offset": 1.6968730203598832
+  },
+  "training_runs": 50,
+  "holdout_runs": 50,
+  "training_matches": 73,
+  "holdout_matches": 71,
+  "holdout_true": 120,
+  "holdout_predicted": 106,
+  "baseline": {
+    "households": {
+      "n": 71,
+      "mae": 9.507042253521126,
+      "rmse": 11.783851447195755,
+      "bias": 1.9014084507042253
+    },
+    "eta": {
+      "n": 71,
+      "mae": 2.9379615991623242,
+      "rmse": 3.539419324612052,
+      "bias": -2.613653202683137
+    }
+  },
+  "calibrated": {
+    "households": {
+      "n": 71,
+      "mae": 9.507042253521126,
+      "rmse": 11.783851447195755,
+      "bias": 1.9014084507042253
+    },
+    "eta": {
+      "n": 71,
+      "mae": 2.1968478400924902,
+      "rmse": 2.556715078815407,
+      "bias": -0.9167801823232536
+    }
+  },
+  "improved": {
+    "households": false,
+    "eta": true
+  },
+  "scenarios": {
+    "mixed": {
+      "baseline": {
+        "households": {
+          "n": 22,
+          "mae": 7.954545454545454,
+          "rmse": 9.753787143277407,
+          "bias": 2.5
+        },
+        "eta": {
+          "n": 22,
+          "mae": 2.9898257748109462,
+          "rmse": 3.5654870065187314,
+          "bias": -2.7024863737283615
+        }
+      },
+      "calibrated": {
+        "households": {
+          "n": 22,
+          "mae": 7.954545454545454,
+          "rmse": 9.753787143277407,
+          "bias": 2.5
+        },
+        "eta": {
+          "n": 22,
+          "mae": 2.164756975879381,
+          "rmse": 2.5338751370064454,
+          "bias": -1.0056133533684777
+        }
+      }
+    },
+    "nearby": {
+      "baseline": {
+        "households": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "eta": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        }
+      },
+      "calibrated": {
+        "households": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "eta": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        }
+      }
+    },
+    "widespread": {
+      "baseline": {
+        "households": {
+          "n": 10,
+          "mae": 17.1,
+          "rmse": 19.43450539633052,
+          "bias": -0.9
+        },
+        "eta": {
+          "n": 10,
+          "mae": 2.4898094159918354,
+          "rmse": 3.1181142379120033,
+          "bias": -2.3352267925454115
+        }
+      },
+      "calibrated": {
+        "households": {
+          "n": 10,
+          "mae": 17.1,
+          "rmse": 19.43450539633052,
+          "bias": -0.9
+        },
+        "eta": {
+          "n": 10,
+          "mae": 1.9688888533824174,
+          "rmse": 2.162602082333021,
+          "bias": -0.6383537721855281
+        }
+      }
+    },
+    "delayed": {
+      "baseline": {
+        "households": {
+          "n": 17,
+          "mae": 9.058823529411764,
+          "rmse": 10.560748636564828,
+          "bias": 2
+        },
+        "eta": {
+          "n": 17,
+          "mae": 3.0673438405250018,
+          "rmse": 3.7010862627117866,
+          "bias": -2.547512295352984
+        }
+      },
+      "calibrated": {
+        "households": {
+          "n": 17,
+          "mae": 9.058823529411764,
+          "rmse": 10.560748636564828,
+          "bias": 2
+        },
+        "eta": {
+          "n": 17,
+          "mae": 2.414000069061756,
+          "rmse": 2.8163465350024057,
+          "bias": -0.8506392749931005
+        }
+      }
+    },
+    "missing": {
+      "baseline": {
+        "households": {
+          "n": 22,
+          "mae": 7.954545454545454,
+          "rmse": 9.753787143277407,
+          "bias": 2.5
+        },
+        "eta": {
+          "n": 22,
+          "mae": 2.9898257748109462,
+          "rmse": 3.5654870065187314,
+          "bias": -2.7024863737283615
+        }
+      },
+      "calibrated": {
+        "households": {
+          "n": 22,
+          "mae": 7.954545454545454,
+          "rmse": 9.753787143277407,
+          "bias": 2.5
+        },
+        "eta": {
+          "n": 22,
+          "mae": 2.164756975879381,
+          "rmse": 2.5338751370064454,
+          "bias": -1.0056133533684777
+        }
+      }
+    }
+  },
+  "grouping_runs": [
+    {
+      "seed": 200,
+      "scenario": "mixed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5915492957746479,
+      "recall": 1.0,
+      "f1": 0.743362831858407
+    },
+    {
+      "seed": 200,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 200,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 200,
+      "scenario": "delayed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 0.7617625093353249,
+      "recall": 0.8374384236453202,
+      "f1": 0.797809933515839
+    },
+    {
+      "seed": 200,
+      "scenario": "missing",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5944055944055944,
+      "recall": 0.9770114942528736,
+      "f1": 0.7391304347826088
+    },
+    {
+      "seed": 201,
+      "scenario": "mixed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 201,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 201,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 201,
+      "scenario": "delayed",
+      "matched": 2,
+      "true_incidents": 3,
+      "predicted": 4,
+      "precision": 1.0,
+      "recall": 0.8374384236453202,
+      "f1": 0.9115281501340482
+    },
+    {
+      "seed": 201,
+      "scenario": "missing",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.9770114942528736,
+      "f1": 0.9883720930232558
+    },
+    {
+      "seed": 202,
+      "scenario": "mixed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5915492957746479,
+      "recall": 1.0,
+      "f1": 0.743362831858407
+    },
+    {
+      "seed": 202,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 202,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 202,
+      "scenario": "delayed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5915492957746479,
+      "recall": 1.0,
+      "f1": 0.743362831858407
+    },
+    {
+      "seed": 202,
+      "scenario": "missing",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.585918266863614,
+      "recall": 0.9770114942528736,
+      "f1": 0.7325330871037242
+    },
+    {
+      "seed": 203,
+      "scenario": "mixed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 203,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 203,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 203,
+      "scenario": "delayed",
+      "matched": 2,
+      "true_incidents": 3,
+      "predicted": 4,
+      "precision": 1.0,
+      "recall": 0.8374384236453202,
+      "f1": 0.9115281501340482
+    },
+    {
+      "seed": 203,
+      "scenario": "missing",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.9770114942528736,
+      "f1": 0.9883720930232558
+    },
+    {
+      "seed": 204,
+      "scenario": "mixed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 204,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 204,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 204,
+      "scenario": "delayed",
+      "matched": 2,
+      "true_incidents": 3,
+      "predicted": 4,
+      "precision": 1.0,
+      "recall": 0.8374384236453202,
+      "f1": 0.9115281501340482
+    },
+    {
+      "seed": 204,
+      "scenario": "missing",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.9770114942528736,
+      "f1": 0.9883720930232558
+    },
+    {
+      "seed": 205,
+      "scenario": "mixed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 205,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 205,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 205,
+      "scenario": "delayed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 205,
+      "scenario": "missing",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.9770114942528736,
+      "f1": 0.9883720930232558
+    },
+    {
+      "seed": 206,
+      "scenario": "mixed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 206,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 206,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 206,
+      "scenario": "delayed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 5,
+      "precision": 1.0,
+      "recall": 0.6748768472906403,
+      "f1": 0.8058823529411764
+    },
+    {
+      "seed": 206,
+      "scenario": "missing",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.9770114942528736,
+      "f1": 0.9883720930232558
+    },
+    {
+      "seed": 207,
+      "scenario": "mixed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5915492957746479,
+      "recall": 1.0,
+      "f1": 0.743362831858407
+    },
+    {
+      "seed": 207,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 207,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 207,
+      "scenario": "delayed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 0.6614785992217899,
+      "recall": 0.8374384236453202,
+      "f1": 0.7391304347826086
+    },
+    {
+      "seed": 207,
+      "scenario": "missing",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5944055944055944,
+      "recall": 0.9770114942528736,
+      "f1": 0.7391304347826088
+    },
+    {
+      "seed": 208,
+      "scenario": "mixed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5915492957746479,
+      "recall": 1.0,
+      "f1": 0.743362831858407
+    },
+    {
+      "seed": 208,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 208,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 208,
+      "scenario": "delayed",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 0.5978428351309707,
+      "recall": 0.9556650246305419,
+      "f1": 0.7355450236966824
+    },
+    {
+      "seed": 208,
+      "scenario": "missing",
+      "matched": 1,
+      "true_incidents": 3,
+      "predicted": 2,
+      "precision": 0.5944055944055944,
+      "recall": 0.9770114942528736,
+      "f1": 0.7391304347826088
+    },
+    {
+      "seed": 209,
+      "scenario": "mixed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 209,
+      "scenario": "nearby",
+      "matched": 0,
+      "true_incidents": 2,
+      "predicted": 1,
+      "precision": 0.49122807017543857,
+      "recall": 1.0,
+      "f1": 0.6588235294117647
+    },
+    {
+      "seed": 209,
+      "scenario": "widespread",
+      "matched": 1,
+      "true_incidents": 1,
+      "predicted": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 209,
+      "scenario": "delayed",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "seed": 209,
+      "scenario": "missing",
+      "matched": 3,
+      "true_incidents": 3,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.9770114942528736,
+      "f1": 0.9883720930232558
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+mixed 1 False {'matched': 0, 'true_incidents': 3, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+nearby 1 False {'matched': 0, 'true_incidents': 2, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}
+widespread 1 True {'matched': 1, 'true_incidents': 1, 'predicted_incidents': 1, 'coverage': 1.0, 'household_mae': 6.0, 'eta_mae': 0.21920724660181268}
+delayed 2 False {'matched': 1, 'true_incidents': 3, 'predicted_incidents': 2, 'coverage': 0.3333333333333333, 'household_mae': 2.0, 'eta_mae': 3.0466458393341123}
+missing 1 False {'matched': 0, 'true_incidents': 3, 'predicted_incidents': 1, 'coverage': 0.0, 'household_mae': None, 'eta_mae': None}

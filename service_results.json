@@ -1,0 +1,82 @@
+[
+  {
+    "service": "Electricity",
+    "strategy": "Reactive",
+    "cases": 400,
+    "notification_delay": 30,
+    "max_gap": 157.4475,
+    "repair_mae": 28.61375,
+    "range_coverage": 0.83,
+    "eligible": 400
+  },
+  {
+    "service": "Electricity",
+    "strategy": "Proactive",
+    "cases": 400,
+    "notification_delay": 1.005,
+    "max_gap": 30.0475,
+    "repair_mae": 28.61375,
+    "range_coverage": 0.83,
+    "eligible": 400
+  },
+  {
+    "service": "Road maintenance",
+    "strategy": "Reactive",
+    "cases": 400,
+    "notification_delay": 30,
+    "max_gap": 1376.7675,
+    "repair_mae": 279.7275,
+    "range_coverage": 0.7825,
+    "eligible": 400
+  },
+  {
+    "service": "Road maintenance",
+    "strategy": "Proactive",
+    "cases": 400,
+    "notification_delay": 1.0875,
+    "max_gap": 167.0625,
+    "repair_mae": 279.7275,
+    "range_coverage": 0.7825,
+    "eligible": 400
+  },
+  {
+    "service": "Traffic infrastructure",
+    "strategy": "Reactive",
+    "cases": 400,
+    "notification_delay": 30,
+    "max_gap": 594.18,
+    "repair_mae": 119.515,
+    "range_coverage": 0.7825,
+    "eligible": 400
+  },
+  {
+    "service": "Traffic infrastructure",
+    "strategy": "Proactive",
+    "cases": 400,
+    "notification_delay": 1.0875,
+    "max_gap": 29.9725,
+    "repair_mae": 119.515,
+    "range_coverage": 0.7825,
+    "eligible": 400
+  },
+  {
+    "service": "Water services",
+    "strategy": "Reactive",
+    "cases": 400,
+    "notification_delay": 30,
+    "max_gap": 237.6575,
+    "repair_mae": 45.3275,
+    "range_coverage": 0.815,
+    "eligible": 400
+  },
+  {
+    "service": "Water services",
+    "strategy": "Proactive",
+    "cases": 400,
+    "notification_delay": 1.005,
+    "max_gap": 29.995,
+    "repair_mae": 45.3275,
+    "range_coverage": 0.815,
+    "eligible": 400
+  }
+]

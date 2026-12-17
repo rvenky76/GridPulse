@@ -1,0 +1,59 @@
+﻿Defaulting to user installation because normal site-packages is not writeable
+Collecting streamlit<2,>=1.40
+  Using cached streamlit-1.68.0-py3-none-any.whl.metadata (14 kB)
+Using cached streamlit-1.68.0-py3-none-any.whl (11.4 MB)
+Installing collected packages: streamlit
+python : ERROR: Could not install packages due to an OSError: [WinError 206] 
+The filename or extension is too long: 'C:\\Users\\0500862\\AppData\\Local\\Pac
+kages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-pa
+ckages\\Python313\\site-packages\\streamlit\\.agents\\skills\\developing-with-s
+treamlit\\assets\\templates\\apps\\compute-demand-simulator\\.streamlit'
+At line:1 char:52
++ ... icSync_3" ; python -m pip install --force-reinstall --no-deps "stream ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Could no...or\\.streamlit' 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3.1
+[notice] To update, run: C:\Users\0500862\AppData\Local\Microsoft\WindowsApps\P
+ythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe -m pip install 
+--upgrade pip
+python : Traceback (most recent call last):
+At line:1 char:208
++ ... 3\_pip.txt; python -c "import streamlit,sklearn;print('OK',streamlit. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last) 
+   ::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+    import 
+streamlit,sklearn;print('OK',streamlit.__version__,sklearn.__version__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\0500862\AppData\Local\Packages\PythonSoftwareFoundation.Python
+.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\streamlit
+\__init__.py", line 62, in <module>
+    from streamlit import config as _config
+  File "C:\Users\0500862\AppData\Local\Packages\PythonSoftwareFoundation.Python
+.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\streamlit
+\config.py", line 30, in <module>
+    from streamlit import byte_util, config_util, development, env_util, 
+file_util, util
+  File "C:\Users\0500862\AppData\Local\Packages\PythonSoftwareFoundation.Python
+.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\streamlit
+\byte_util.py", line 23, in <module>
+    from streamlit.errors import (
+    ...<3 lines>...
+    )
+  File "C:\Users\0500862\AppData\Local\Packages\PythonSoftwareFoundation.Python
+.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\streamlit
+\errors.py", line 22, in <module>
+    from streamlit import util
+  File "C:\Users\0500862\AppData\Local\Packages\PythonSoftwareFoundation.Python
+.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\streamlit
+\util.py", line 24, in <module>
+    from streamlit.proto.RootContainer_pb2 import RootContainer
+ModuleNotFoundError: No module named 'streamlit.proto'

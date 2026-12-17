@@ -1,0 +1,84 @@
+test_channels (test_communication.CommunicationTests.test_channels) ... ok
+test_confirmed (test_communication.CommunicationTests.test_confirmed) ... ok
+test_eta (test_communication.CommunicationTests.test_eta) ... ok
+test_history (test_communication.CommunicationTests.test_history) ... ok
+test_invalid_status (test_communication.CommunicationTests.test_invalid_status) ... ok
+test_no_crew (test_communication.CommunicationTests.test_no_crew) ... ok
+test_personalized (test_communication.CommunicationTests.test_personalized) ... ok
+test_recipients (test_communication.CommunicationTests.test_recipients) ... ok
+test_restoration_guard (test_communication.CommunicationTests.test_restoration_guard) ... ok
+test_uncertain (test_communication.CommunicationTests.test_uncertain) ... ok
+test_accounts (test_correlation.Tests.test_accounts) ... ok
+test_detection (test_correlation.Tests.test_detection) ... ok
+test_metrics (test_correlation.Tests.test_metrics) ... ok
+test_missing (test_correlation.Tests.test_missing) ... ok
+test_no_truth_leak (test_correlation.Tests.test_no_truth_leak) ... ok
+test_reproducible (test_correlation.Tests.test_reproducible) ... ok
+test_delay (test_experience.ExperienceTests.test_delay) ... ok
+test_feedback (test_experience.ExperienceTests.test_feedback) ... ok
+test_reproducible (test_experience.ExperienceTests.test_reproducible) ... ok
+test_residual (test_experience.ExperienceTests.test_residual) ... ok
+test_restoration (test_experience.ExperienceTests.test_restoration) ... ok
+test_unknown (test_experience.ExperienceTests.test_unknown) ... ok
+test_all_scenarios (test_integration.IntegrationTests.test_all_scenarios) ... ok
+test_calibration (test_integration.IntegrationTests.test_calibration) ... ok
+test_notifications (test_integration.IntegrationTests.test_notifications) ... ok
+test_persistence (test_integration.IntegrationTests.test_persistence) ... ok
+test_reproducible (test_integration.IntegrationTests.test_reproducible) ... ok
+test_apply (test_learning.LearningTests.test_apply) ... ok
+test_empty (test_learning.LearningTests.test_empty) ... ok
+test_fit (test_learning.LearningTests.test_fit) ... ok
+test_holdout (test_learning.LearningTests.test_holdout) ... ok
+test_missing_eta (test_learning.LearningTests.test_missing_eta) ... ok
+test_overlap (test_learning.LearningTests.test_overlap) ... ok
+test_assessment (test_mobile.MobileTests.test_assessment) ... /usr/lib/python3.13/random.py:249: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc95e40>
+  k = n.bit_length()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_classification (test_mobile.MobileTests.test_classification) ... ok
+test_duplicate (test_mobile.MobileTests.test_duplicate) ... ok
+test_feedback (test_mobile.MobileTests.test_feedback) ... ok
+test_shell (test_mobile.MobileTests.test_shell) ... ok
+test_verification (test_mobile.MobileTests.test_verification) ... /opt/pyvenv/lib/python3.13/site-packages/starlette/datastructures.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc94f40>
+  self._dict = {str(k): str(v) for k, v in self._dict.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/pyvenv/lib/python3.13/site-packages/starlette/datastructures.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc971f0>
+  self._dict = {str(k): str(v) for k, v in self._dict.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/pyvenv/lib/python3.13/site-packages/starlette/datastructures.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc973d0>
+  self._dict = {str(k): str(v) for k, v in self._dict.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/pyvenv/lib/python3.13/site-packages/starlette/datastructures.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc953f0>
+  self._dict = {str(k): str(v) for k, v in self._dict.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/pyvenv/lib/python3.13/site-packages/starlette/datastructures.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc975b0>
+  self._dict = {str(k): str(v) for k, v in self._dict.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/pyvenv/lib/python3.13/site-packages/starlette/datastructures.py:401: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2f300040>
+  self._dict = {str(k): str(v) for k, v in self._dict.items()}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_empty (test_prediction.PredictionTests.test_empty) ... ok
+test_invalid_rate (test_prediction.PredictionTests.test_invalid_rate) ... ok
+test_no_crews (test_prediction.PredictionTests.test_no_crews) ... ok
+test_no_label_dependency (test_prediction.PredictionTests.test_no_label_dependency) ... ok
+test_scenarios (test_prediction.PredictionTests.test_scenarios) ... /mnt/data/CivicSync_mobile/CivicSync_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc96200>
+  homes=[dict(household_id=f'H{i:04}',lat=38.63+r.uniform(-.025,.025),lon=-90.45+r.uniform(-.025,.025)) for i in range(800)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/CivicSync_mobile/CivicSync_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc971f0>
+  homes=[dict(household_id=f'H{i:04}',lat=38.63+r.uniform(-.025,.025),lon=-90.45+r.uniform(-.025,.025)) for i in range(800)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/CivicSync_mobile/CivicSync_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2f300a90>
+  homes=[dict(household_id=f'H{i:04}',lat=38.63+r.uniform(-.025,.025),lon=-90.45+r.uniform(-.025,.025)) for i in range(800)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_benchmark (test_services.ServiceTests.test_benchmark) ... ok
+test_priority (test_services.ServiceTests.test_priority) ... ok
+test_reproducible (test_services.ServiceTests.test_reproducible) ... ok
+test_unknown_estimate (test_services.ServiceTests.test_unknown_estimate) ... ok
+test_verified_only_after_repair (test_services.ServiceTests.test_verified_only_after_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.825s
+
+OK

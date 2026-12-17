@@ -1,46 +1,29 @@
-# CivicSync — Milestone 1
+# CivicSync Milestone 2 - Predict
 
-A Streamlit prototype for the first two stages of the CivicSync framework:
+Python 3.10+. Install `python -m pip install -r requirements.txt`, then run `python -m streamlit run app.py`. Run `python -m unittest -v` and `python benchmark_prediction.py` for validation.
 
-**Detect → Correlate → Predict → Communicate → Learn**
+The original Milestone 1 generator, correlation and evaluation are retained. The prediction module estimates affected households as unique reporting households divided by an assumed reporting fraction (default 50%), capped at 800 per incident. Priority is estimated households plus half the elapsed minutes. Severity thresholds are 20, 50 and 100 households. Three simulated crews are assigned once each in priority order, minimizing estimated arrival including availability delay, dispatch delay and straight-line distance multiplied by 1.3 at 35 km/h. Unassigned incidents have no ETA. All assumptions are illustrative, not operational guidance. No restoration estimate is made.
 
-This milestone implements only Detect + Correlate using transparent Python rules and synthetic data.
+Simulation adds hidden non-reporting affected households and randomized travel conditions. Prediction receives no truth labels. Validation scores only one-to-one incident matches and reports coverage; ETA truth is simulated travel to the predicted center, not actual field arrival. No live routing, crew reassignment, or calibrated uncertainty. Per-incident household estimates may overlap; do not sum them as unique system-wide impact. Milestone 1 gate remains unresolved and dashboard warns when it fails. Browser rendering was not tested. See prediction_results.txt and test_results.txt for actual runs.
 
-## Run locally
+## Milestone 3: Communicate
+Run the same Streamlit command. Scroll to Resident communications. Choose an incident, simulated operator status, channel and (when the correlation quality gate passes) reporting household. Save a preview to session history and export CSV. Restoration requires explicit simulated confirmation and a passing correlation gate. No messages are transmitted. History is session-only; SMS may require multiple segments. Status inputs are manual, not a real dispatch feed. Existing prediction assumptions and correlation limitations remain. The communication module uses fixed templates, no LLM. Run `python -m unittest -v` for all regression tests. Browser UI has not been live-tested.
 
-1. Install Python 3.10 or newer.
-2. Unzip the project.
-3. Open a terminal in the `CivicSync_Milestone1` folder.
-4. Create and activate a virtual environment (recommended).
-5. Install dependencies:
+## Milestone 4: Learn
+Run `python learning.py` for a reproducible offline calibration benchmark, or use the learning benchmark button in Streamlit. Training seeds 100-109 and holdout seeds 200-209 each cover five scenario families. The reporting rate is fitted from aggregate reporting counts and the ETA offset from mean signed training error. The holdout comparison keeps crew assignments fixed. Ambiguous matches and clusters containing false positives are excluded; coverage is reported. Partial matches can still occur. No live prediction settings or messages are changed automatically. Results are synthetic and do not establish real-world accuracy. See learning_results.json and test_results.txt. Run `python -m unittest -v` for regression tests.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Milestone 5 integrated application
+Run `python -m pip install -r requirements.txt` then `python -m streamlit run app.py`. Select a scenario and seed and click Run workflow. Operations displays predictions, map and synthetic outcome evaluation. Communicate saves simulated updates with quality and lifecycle safeguards. Learn runs independent calibration and allows explicit approval of improved ETA parameters for subsequent runs in the current session. Audit history exports SQLite records. The database `civicsync.sqlite3` is created locally; no messages are transmitted. `legacy_app.py` preserves the Milestone 4 interface.
 
-6. Start the dashboard:
+Run `python -m unittest -v` and `python integration.py`. Results are in test_results.txt and integration_results.txt. All 32 tests passed. Streamlit is not installed in the validation environment, so the UI was not executed. The default seed 42 passes the correlation gate only for widespread; other scenarios remain experimental. Calibration approval is session-only; benchmark records persist. Outcomes are simulated immediately, not collected from live utility systems. Lifecycle status is recorded through notifications and cannot regress within a run. The benchmark uses fixed baseline settings; applying ETA calibration under other correlation settings is experimental.
 
-   ```bash
-   streamlit run app.py
-   ```
+## CivicSync 2.0 customer experience extension
+Run the existing Streamlit app and scroll to Customer experience. Select a synthetic case, advance simulated time, compare communication strategies, save notifications and submit feedback. Run `python experience.py` for a reproducible 400-case holdout benchmark and `python -m unittest -v` for regression tests. Training uses seeds 0–9; evaluation uses 100–109. Historical empirical restoration ranges are withheld for unknown causes or insufficient samples. The customer journey is independent of the original operations incident, not a live integration. Notification delays and call probabilities are simulation assumptions; no actual CSAT improvement is established. Feedback is stored in SQLite; follow-up flags are not dispatched to a utility. No LLM, live messaging or background scheduler. Existing correlation limitations remain. Dashboard browser testing not performed.
 
-## What is included
+## CivicSync 3.0 multi-service extension
+Run the existing Streamlit app and scroll to the multi-service experience section. Select electricity, road maintenance, traffic infrastructure or water services, then a synthetic incident and advance simulated time. Road maintenance uses a four-hour update interval except obstructions; other services use 30 minutes. All durations and notification delays are synthetic assumptions. Historical repair ranges use separate seeds from benchmark cases. Feedback is saved in SQLite; follow-up is a flag, not actual dispatch. Water repair is not evidence of potable water safety. No live service integrations. Existing electricity correlation remains unchanged; new service scenarios are independent, not yet integrated with multi-service detection or crew assignment. Run `python services.py` for benchmarks and `python -m unittest -v` for tests. Live browser validation not performed.
 
-- 800 synthetic customer accounts by default.
-- Synthetic outage and non-outage reports with ground-truth labels.
-- Keyword-based outage detection baseline.
-- Geographic + time-window correlation using connected components.
-- Interactive map and incident summary.
-- Pairwise precision, recall, and F1 metrics.
+## Mobile citizen app (4.0 mobile foundation)
+Run `python -m pip install -r requirements.txt`, then `python -m uvicorn mobile_api:app --host 127.0.0.1 --port 8000`. Open http://localhost:8000. The responsive PWA includes a manifest and service worker. For a physical phone use a trusted HTTPS development deployment; localhost on a phone is the phone itself. Do not expose this unauthenticated demo publicly. Use fictional data only. GPS requires a secure context and permission. Home-screen installation depends on browser support. API requests require connectivity; offline submission is not implemented.
 
-## Important limitations
-
-- No utility systems or real customer information are connected.
-- Coordinates are synthetic and illustrative.
-- The correlation logic is a baseline, not a validated grid-aware outage model.
-- Ground-truth labels are used only to evaluate the synthetic experiment.
-- No restoration-time or crew-arrival predictions are implemented in Milestone 1.
-
-## Next milestone
-
-Add a transparent impact-estimation module and simulated crew availability/arrival data. Keep crew arrival separate from power restoration.
+The mobile API stores reports in the shared `civicsync.sqlite3` database (table `incidents`, one row per report with queryable service and status columns) and reuses the service-specific historical synthetic estimator. The Streamlit dashboard (`python -m streamlit run app.py`) has a "Citizen reports" section at the bottom that lists these reports, shows possible duplicates and the map, and applies status updates through the same transition rules as the API. Run the dashboard from this folder so both programs open the same database file, or set `CIVICSYNC_MOBILE_DB`. Reports saved earlier in `mobile.sqlite3` are not migrated. The mobile screen includes explicit simulated operator controls to exercise the lifecycle. Classification is keyword-based, duplicate suggestions use exact normalized location labels and matching types, and no automatic merging or external routing occurs. No trained ML, photo upload, push delivery, authentication or real provider integration is included. Run `python -m unittest -v` for regression tests. AI assistance generated this extension; students should review, modify and understand it before competition use.
