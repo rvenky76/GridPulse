@@ -1,0 +1,34 @@
+Synthetic, hand-written prototype data. Not real citizen reports; does not establish real-world accuracy.
+Training examples: 689  Test examples: 120  Review threshold: 0.45
+Method                                            cases    kind_accuracy    kind_macro_f1 service_accuracy     routed_share routed_precision
+Keyword rules                                       120            0.142            0.192            0.167            0.167             0.85
+Trained model                                       120            0.917            0.938             0.95             0.95            0.965
+Trained model, no review threshold                  120            0.942            0.942            0.992              1.0            0.942
+Keyword rules (rule-covered types)                   80            0.212              0.3            0.212            0.212              1.0
+Trained model (rule-covered types)                   80            0.925            0.946            0.963            0.963            0.961
+
+Model errors (top answer wrong): 7
+      Damaged pavement -> Pothole              0.35  The roadway has heaved up after the freeze.
+      Road obstruction -> Pothole              0.29  Somebody dumped a couch in the middle of the street.
+         Signal outage -> Signal malfunction   0.53  Signal is off and cars are backing up both ways.
+    Signal malfunction -> Signal outage        0.90  The turn signal at the intersection is out of sync.
+   Streetlight failure -> Power outage         0.39  Streetlights on our block are on all day.
+          Low pressure -> Water outage         0.54  The faucet barely puts out any water.
+          Low pressure -> Water outage         0.94  Hardly any water comes out of the hose.
+
+EXTERNAL TEST: st_louis_311_category_wording (30 texts, 10 incident types)
+  St. Louis 311 category names and resident-facing explanations, written by the city. Short and formal, not citizens' own words. No electricity categories (the city does not handle power outages).
+  Method                                  kind_accuracy    kind_macro_f1 service_accuracy     routed_share routed_precision
+  keyword_rules                                     0.2            0.281              0.4              0.4              0.5
+  trained_model                                     0.6            0.733            0.733              0.8             0.75
+  trained_model_no_threshold                      0.733            0.725            0.867              1.0            0.733
+      Damaged pavement -> Water leak           0.21 (review)  Street, alley or sidewalk cave-in or depression
+      Damaged pavement -> Low pressure         0.15 (review)  Report a cave-in, a previously repaired patch that has begun to collapse, or any other dep
+      Damaged pavement -> Pothole              0.99  Street repair (other than cave-in or pothole)
+   Streetlight failure -> Power outage         0.59  Whole block of lights out
+   Streetlight failure -> Power outage         0.77  Lights will be on when electricians are making repairs in the area, report only if they ha
+    Signal malfunction -> Signal outage        0.77  Traffic signals are not in sync with traffic flow
+    Signal malfunction -> Signal outage        0.48  Traffic signals on flash
+    Signal malfunction -> Signal outage        0.91  Traffic signal bulb out
+
+No volunteer reports yet. Add them to C:\projects\CivicSync_AI_Mobile\CivicSync_3\data\volunteer_reports.csv (columns: text,kind) and rerun.

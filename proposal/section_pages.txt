@@ -1,0 +1,11 @@
+ 1 pages=1  CivicSync AI
+ 2 pages=1  Report once, know what happens next
+ 3 pages=1  Reduce uncertainty, not just ticket counts
+ 4 pages=1  One citizen journey in six stages
+ 5 pages=1  Why SI, and what simpler methods missed
+ 6 pages=1  Physical safety, emotional safety and data security
+ 7 pages=1  Build on existing services, add what is missing
+ 8 pages=1  How we tested the SI, and how accurate it was
+ 9 pages=1  Roles, learning and support
+10 pages=1  Three more weeks, and the path to a real service
+11 pages=1  Sources, tools and help

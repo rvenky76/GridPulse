@@ -1,0 +1,42 @@
+Synthetic journeys through the real API. Text is hand-written; repair times come from the same synthetic generator as the estimator. Tests system behaviour, not real-world accuracy.
+setup: {'seed': 7, 'incidents': 80, 'reports': 170, 'emergency_share': 0.1, 'vague_share': 0.05, 'failed_repair_share': 0.15, 'gps_share': 0.3}
+
+DETECT
+  accepted                               1.0
+  emergencies_flagged                    1.0
+  other_reports_flagged                  0.049
+  emergency_reports                      8
+  other_flagged_texts                    ['Pole top transformer exploded during the storm.', 'Sparks coming from the transformer on the telephone pole.', "There's smoke rising from the transformer box near the alley.", 'Transformer burst and now it is smoking.', 'transfomer on fire on Willow St!!']
+
+ANALYZE
+  type_accuracy_clear_reports            0.904
+  sent_to_review                         0.076
+  vague_reports_sent_to_review           1.0
+  duplicate_recall                       0.822
+  duplicate_precision                    0.932
+  repeat_reports                         90
+  wrong_duplicate_links                  8
+  wrong_link_causes                      {'classifier error': 8}
+  wrong_link_examples                    [{'new': 'The faucet barely puts out any water. | Main St & Broadway', 'true_type': 'Low pressure', 'classified': 'Water outage', 'linked_to': 'Neighbors and I have no water at all. | Main and Broadway', 'linked_true_type': 'Water outage', 'linked_classified': 'Water outage'}, {'new': 'The faucet barely puts out any water. | Main St & Broadway', 'true_type': 'Low pressure', 'classified': 'Water outage', 'linked_to': "water's off at our house, no notice was given | Main St & Broadway", 'linked_true_type': 'Water outage', 'linked_classified': 'Water outage'}, {'new': 'Signal is off and cars are backing up both ways. | Elm Ave', 'true_type': 'Signal outage', 'classified': 'Signal malfunction', 'linked_to': 'Both directions are getting a green light at the same time! | Elm Avenue', 'linked_true_type': 'Signal malfunction', 'linked_classified': 'Signal malfunction'}, {'new': 'The turn signal at the intersection is out of sync. | Elm Ave', 'true_type': 'Signal malfunction', 'classified': 'Signal outage', 'linked_to': 'A car crashed into the traffic light pole, someone is hurt | Elm Avenue', 'linked_true_type': 'Signal outage', 'linked_classified': 'Signal outage'}, {'new': 'The light at Elm and 2nd is stuck on red for ten minutes. | elm ave', 'true_type': 'Signal malfunction', 'classified': 'Signal malfunction', 'linked_to': 'Signal is off and cars are backing up both ways. | Elm Ave', 'linked_true_type': 'Signal outage', 'linked_classified': 'Signal malfunction'}, {'new': 'Traffic signal keeps blinking yellow. | Elm Avenue', 'true_type': 'Signal malfunction', 'classified': 'Signal malfunction', 'linked_to': 'Signal is off and cars are backing up both ways. | Elm Ave', 'linked_true_type': 'Signal outage', 'linked_classified': 'Signal malfunction'}]
+
+PREDICT
+  repair_window_given                    1.0
+  simulated_repairs_inside_window        0.653
+
+INFORM
+  status_changes_with_visible_update     1.0
+  status_changes                         680
+
+VERIFY
+  early_fixed_answers_refused            1.0
+  failed_repairs_reopened                1.0
+  failed_repairs                         32
+
+LEARN
+  feedback_recorded                      1.0
+  mean_rating_fixed                      4.41
+  mean_rating_not_fixed                  1.56
+  learning_note                          Ratings are simulated, so they only show that feedback is stored and separable. Real learning needs real feedback.
+
+C:\projects\CivicSync_AI_Mobile\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

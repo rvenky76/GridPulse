@@ -6,8 +6,10 @@ Writes classifier_results.json and prints a summary table.
 A report sent to review counts as "not routed". Accuracy counts it as wrong; routed
 precision measures how often an automatic routing decision was correct.
 """
-import json
+import csv, json
 from collections import Counter
+from pathlib import Path
+from stl311 import category_texts
 from sklearn.metrics import f1_score, confusion_matrix
 from classifier_data import TEST, SERVICE_OF, PHRASES, training_set
 from classifier import predict, THRESHOLD
@@ -45,7 +47,33 @@ def run():
         confusion_labels=labels, confusion_matrix=confusion_matrix(gold, ml_top, labels=labels).tolist(),
         model_errors=[dict(text=t, expected=g, predicted=p['kind'], confidence=p['confidence']) for t, g, p in zip(texts, gold, ml) if p['kind'] != g],
         rules_unrouted=Counter(g for g, r in zip(gold, rules) if r == REVIEW))
+    result['external'] = {name: external(rows, note) for name, rows, note in external_sets()}
     return result
+
+VOLUNTEERS = Path(__file__).with_name('data') / 'volunteer_reports.csv'
+
+def external_sets():
+    """Test text not written by the CivicSync author. Each set: (name, [(text, kind)], note)."""
+    sets = []
+    city = [(t, k) for t, k, _ in category_texts()]
+    if city: sets.append(('st_louis_311_category_wording', city,
+        "St. Louis 311 category names and resident-facing explanations, written by the city. Short and formal, not citizens' own words. "
+        'No electricity categories (the city does not handle power outages).'))
+    if VOLUNTEERS.exists():
+        with open(VOLUNTEERS, encoding='utf-8') as f:
+            rows = [(r['text'].strip(), r['kind'].strip()) for r in csv.DictReader(f) if r.get('text', '').strip() and r.get('kind', '').strip() in SERVICE_OF]
+        if rows: sets.append(('volunteer_reports', rows, 'Reports written by volunteers (data/volunteer_reports.csv), labeled by the project author.'))
+    return sets
+
+def external(rows, note):
+    texts = [t for t, _ in rows]; gold = [k for _, k in rows]
+    rules = [classify_rules(t, 'Not sure')[1] or REVIEW for t in texts]
+    ml = [predict(t) for t in texts]
+    return dict(note=note, cases=len(rows), types=len(set(gold)),
+                keyword_rules=score(gold, rules),
+                trained_model=score(gold, [p['kind'] if not p['review'] else REVIEW for p in ml]),
+                trained_model_no_threshold=score(gold, [p['kind'] for p in ml]),
+                model_errors=[dict(text=t, expected=g, predicted=p['kind'], confidence=p['confidence'], review=p['review']) for t, g, p in zip(texts, gold, ml) if p['kind'] != g])
 
 def table(r):
     rows = [('Keyword rules', r['all_test_cases']['keyword_rules']), ('Trained model', r['all_test_cases']['trained_model']),
@@ -64,3 +92,11 @@ if __name__ == '__main__':
     print(table(r))
     print(f"\nModel errors (top answer wrong): {len(r['model_errors'])}")
     for e in r['model_errors']: print(f"  {e['expected']:>20} -> {e['predicted']:<20} {e['confidence']:.2f}  {e['text']}")
+    for name, x in r['external'].items():
+        print(f"\nEXTERNAL TEST: {name} ({x['cases']} texts, {x['types']} incident types)\n  {x['note']}")
+        cols = ['kind_accuracy', 'kind_macro_f1', 'service_accuracy', 'routed_share', 'routed_precision']
+        print('  %-36s' % 'Method' + ''.join('%17s' % c for c in cols))
+        for label in ('keyword_rules', 'trained_model', 'trained_model_no_threshold'):
+            print('  %-36s' % label + ''.join('%17s' % x[label][c] for c in cols))
+        for e in x['model_errors']: print(f"  {e['expected']:>20} -> {e['predicted']:<20} {e['confidence']:.2f}{' (review)' if e['review'] else ''}  {e['text'][:90]}")
+    if not VOLUNTEERS.exists(): print(f'\nNo volunteer reports yet. Add them to {VOLUNTEERS} (columns: text,kind) and rerun.')

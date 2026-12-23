@@ -1,0 +1,69 @@
+{
+  "note": "Synthetic, hand-written pairs. Not real reports; small sample, so treat percentages as rough.",
+  "settings": {
+    "threshold": 0.6,
+    "min_place": 0.6,
+    "weights": {
+      "place": 0.45,
+      "wording": 0.35,
+      "type": 0.2
+    }
+  },
+  "dev": {
+    "pairs": 12,
+    "duplicates": 6,
+    "old_rule": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 5,
+      "tn": 5,
+      "precision": 0.5,
+      "recall": 0.167,
+      "f1": 0.25
+    },
+    "new_detector": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "tn": 6,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909
+    },
+    "errors": [
+      {
+        "a": "Traffic light is out | Main St and Broadway",
+        "b": "the signal at Main and Broadway is dark | Main Street and Broadway",
+        "truth": true,
+        "score": null,
+        "kinds": [
+          "Signal outage",
+          null
+        ]
+      }
+    ]
+  },
+  "test": {
+    "pairs": 28,
+    "duplicates": 14,
+    "old_rule": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 11,
+      "tn": 11,
+      "precision": 0.5,
+      "recall": 0.214,
+      "f1": 0.3
+    },
+    "new_detector": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "tn": 14,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "note": "Synthetic, hand-written prototype data. Not real citizen reports; does not establish real-world accuracy.",
+  "training_examples": 689,
+  "test_examples": 120,
+  "review_threshold": 0.45,
+  "incident_types": 12,
+  "rule_covered_types": 8,
+  "all_test_cases": {
+    "keyword_rules": {
+      "cases": 120,
+      "kind_accuracy": 0.142,
+      "kind_macro_f1": 0.192,
+      "service_accuracy": 0.167,
+      "routed_share": 0.167,
+      "routed_precision": 0.85
+    },
+    "trained_model": {
+      "cases": 120,
+      "kind_accuracy": 0.917,
+      "kind_macro_f1": 0.938,
+      "service_accuracy": 0.95,
+      "routed_share": 0.95,
+      "routed_precision": 0.965
+    },
+    "trained_model_no_threshold": {
+      "cases": 120,
+      "kind_accuracy": 0.942,
+      "kind_macro_f1": 0.942,
+      "service_accuracy": 0.992,
+      "routed_share": 1.0,
+      "routed_precision": 0.942
+    }
+  },
+  "rule_covered_types_only": {
+    "keyword_rules": {
+      "cases": 80,
+      "kind_accuracy": 0.212,
+      "kind_macro_f1": 0.3,
+      "service_accuracy": 0.212,
+      "routed_share": 0.212,
+      "routed_precision": 1.0
+    },
+    "trained_model": {
+      "cases": 80,
+      "kind_accuracy": 0.925,
+      "kind_macro_f1": 0.946,
+      "service_accuracy": 0.963,
+      "routed_share": 0.963,
+      "routed_precision": 0.961
+    }
+  },
+  "per_type_f1": {
+    "Damaged pavement": 0.947,
+    "Low pressure": 0.889,
+    "Pothole": 0.909,
+    "Power outage": 0.952,
+    "Road obstruction": 0.947,
+    "Signal malfunction": 0.9,
+    "Signal outage": 0.9,
+    "Streetlight failure": 0.947,
+    "Transformer failure": 1.0,
+    "Water leak": 1.0,
+    "Water main break": 1.0,
+    "Water outage": 0.909
+  },
+  "confusion_labels": [
+    "Damaged pavement",
+    "Low pressure",
+    "Pothole",
+    "Power outage",
+    "Road obstruction",
+    "Signal malfunction",
+    "Signal outage",
+    "Streetlight failure",
+    "Transformer failure",
+    "Water leak",
+    "Water main break",
+    "Water outage"
+  ],
+  "confusion_matrix": [
+    [
+      9,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  ],
+  "model_errors": [
+    {
+      "text": "The roadway has heaved up after the freeze.",
+      "expected": "Damaged pavement",
+      "predicted": "Pothole",
+      "confidence": 0.346
+    },
+    {
+      "text": "Somebody dumped a couch in the middle of the street.",
+      "expected": "Road obstruction",
+      "predicted": "Pothole",
+      "confidence": 0.286
+    },
+    {
+      "text": "Signal is off and cars are backing up both ways.",
+      "expected": "Signal outage",
+      "predicted": "Signal malfunction",
+      "confidence": 0.534
+    },
+    {
+      "text": "The turn signal at the intersection is out of sync.",
+      "expected": "Signal malfunction",
+      "predicted": "Signal outage",
+      "confidence": 0.897
+    },
+    {
+      "text": "Streetlights on our block are on all day.",
+      "expected": "Streetlight failure",
+      "predicted": "Power outage",
+      "confidence": 0.387
+    },
+    {
+      "text": "The faucet barely puts out any water.",
+      "expected": "Low pressure",
+      "predicted": "Water outage",
+      "confidence": 0.538
+    },
+    {
+      "text": "Hardly any water comes out of the hose.",
+      "expected": "Low pressure",
+      "predicted": "Water outage",
+      "confidence": 0.936
+    }
+  ],
+  "rules_unrouted": {
+    "Power outage": 9,
+    "Transformer failure": 10,
+    "Pothole": 3,
+    "Damaged pavement": 10,
+    "Road obstruction": 10,
+    "Signal outage": 6,
+    "Signal malfunction": 7,
+    "Streetlight failure": 10,
+    "Water outage": 7,
+    "Water main break": 10,
+    "Low pressure": 9,
+    "Water leak": 9
+  },
+  "external": {
+    "st_louis_311_category_wording": {
+      "note": "St. Louis 311 category names and resident-facing explanations, written by the city. Short and formal, not citizens' own words. No electricity categories (the city does not handle power outages).",
+      "cases": 30,
+      "types": 10,
+      "keyword_rules": {
+        "cases": 30,
+        "kind_accuracy": 0.2,
+        "kind_macro_f1": 0.281,
+        "service_accuracy": 0.4,
+        "routed_share": 0.4,
+        "routed_precision": 0.5
+      },
+      "trained_model": {
+        "cases": 30,
+        "kind_accuracy": 0.6,
+        "kind_macro_f1": 0.733,
+        "service_accuracy": 0.733,
+        "routed_share": 0.8,
+        "routed_precision": 0.75
+      },
+      "trained_model_no_threshold": {
+        "cases": 30,
+        "kind_accuracy": 0.733,
+        "kind_macro_f1": 0.725,
+        "service_accuracy": 0.867,
+        "routed_share": 1.0,
+        "routed_precision": 0.733
+      },
+      "model_errors": [
+        {
+          "text": "Street, alley or sidewalk cave-in or depression",
+          "expected": "Damaged pavement",
+          "predicted": "Water leak",
+          "confidence": 0.215,
+          "review": true
+        },
+        {
+          "text": "Report a cave-in, a previously repaired patch that has begun to collapse, or any other depression.",
+          "expected": "Damaged pavement",
+          "predicted": "Low pressure",
+          "confidence": 0.152,
+          "review": true
+        },
+        {
+          "text": "Street repair (other than cave-in or pothole)",
+          "expected": "Damaged pavement",
+          "predicted": "Pothole",
+          "confidence": 0.991,
+          "review": false
+        },
+        {
+          "text": "Whole block of lights out",
+          "expected": "Streetlight failure",
+          "predicted": "Power outage",
+          "confidence": 0.588,
+          "review": false
+        },
+        {
+          "text": "Lights will be on when electricians are making repairs in the area, report only if they have been on for 3 or more days straight.",
+          "expected": "Streetlight failure",
+          "predicted": "Power outage",
+          "confidence": 0.768,
+          "review": false
+        },
+        {
+          "text": "Traffic signals are not in sync with traffic flow",
+          "expected": "Signal malfunction",
+          "predicted": "Signal outage",
+          "confidence": 0.769,
+          "review": false
+        },
+        {
+          "text": "Traffic signals on flash",
+          "expected": "Signal malfunction",
+          "predicted": "Signal outage",
+          "confidence": 0.479,
+          "review": false
+        },
+        {
+          "text": "Traffic signal bulb out",
+          "expected": "Signal malfunction",
+          "predicted": "Signal outage",
+          "confidence": 0.906,
+          "review": false
+        }
+      ]
+    }
+  }
+}

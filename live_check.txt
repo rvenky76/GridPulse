@@ -1,0 +1,1 @@
+﻿LIVE emergency=True hazards=power_line | dup_count=3 score=1.0 why=same place name; similar wording; same incident type | live_check=True

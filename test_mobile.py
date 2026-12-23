@@ -47,3 +47,33 @@ class MobileTests(unittest.TestCase):
   self.assertEqual(u['service'],'Review required');self.assertIsNone(u['kind'])
   done=self.c.post(f"/api/reports/{u['id']}/update",json={'status':'Assessed','kind':'Pothole'}).json()
   self.assertEqual((done['service'],done['kind'],done['department']),('Road maintenance','Pothole','Public works'))
+ def test_emergency_report_is_flagged(self):
+  r=self.c.post('/api/reports',json={'description':'There is a downed power line across the road','location':'Demo road'}).json()
+  self.assertTrue(r['safety']['emergency']);self.assertIn('911',r['updates'][-1])
+  self.assertFalse(self.report()['safety']['emergency'])
+ def test_live_safety_check_endpoint(self):
+  self.assertTrue(self.c.post('/api/safety',json={'text':'I smell gas'}).json()['emergency'])
+  self.assertFalse(self.c.post('/api/safety',json={'text':'big pothole'}).json()['emergency'])
+ def test_duplicate_found_despite_different_spelling(self):
+  self.c.post('/api/reports',json={'description':'Huge pothole in front of the school','location':'Oak St & 5th'})
+  r=self.c.post('/api/reports',json={'description':'pothole by the school entrance','location':'Oak Street and 5th Street'}).json()
+  self.assertEqual(len(r['duplicates']),1);self.assertEqual(r['candidate_ids'],[r['duplicates'][0]['id']]);self.assertTrue(r['duplicates'][0]['reasons'])
+ def test_different_street_is_not_a_duplicate(self):
+  self.c.post('/api/reports',json={'description':'Big pothole','location':'Oak Street'})
+  self.assertEqual(self.c.post('/api/reports',json={'description':'Big pothole','location':'Elm Avenue'}).json()['candidate_ids'],[])
+ def test_repaired_report_is_not_suggested_as_duplicate(self):
+  first=self.report();self.c.post(f"/api/reports/{first['id']}/update",json={'status':'Verified','verified':True})
+  self.assertEqual(self.report()['candidate_ids'],[])
+ def test_nearby_outages_raise_priority_and_get_crew_eta(self):
+  body={'description':'Our whole block lost power','location':'Maple Drive','lat':38.63,'lon':-90.25}
+  first=self.c.post('/api/reports',json=body).json()
+  second=self.c.post('/api/reports',json=dict(body,lat=38.631)).json()
+  self.assertEqual(second['impact']['reports'],2);self.assertGreater(second['impact']['score'],first['impact']['score'])
+  self.assertIsNotNone(second['impact']['arrival_min']);self.assertEqual(second['impact']['team'],'Electric utility')
+  q=self.c.get('/api/queue').json();self.assertEqual(len(q),1);self.assertEqual(q[0]['reports'],2)
+ def test_crew_shift_changes_eta(self):
+  r=self.report()
+  for c in [c for c in self.c.get('/api/crews').json() if c['team']=='Public works']:
+   self.c.post(f"/api/crews/{c['id']}",json={'on_shift':False})
+  self.assertIsNone(self.c.get(f"/api/reports/{r['id']}").json()['impact']['arrival_min'])
+  self.assertEqual(self.c.post('/api/crews/NOPE',json={'on_shift':True}).status_code,404)

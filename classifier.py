@@ -22,7 +22,9 @@ def build():
         ('word', TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
         ('char', TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5), sublinear_tf=True, min_df=2)),
     ])
-    return Pipeline([('features', features), ('model', LogisticRegression(C=10, max_iter=3000))])
+    # Regularization strength C=10 (alpha=0.1). scikit-learn 1.10 renamed C to alpha.
+    strength = dict(alpha=0.1) if 'alpha' in LogisticRegression().get_params() else dict(C=10)
+    return Pipeline([('features', features), ('model', LogisticRegression(max_iter=3000, **strength))])
 
 @lru_cache(maxsize=1)
 def model():
@@ -44,7 +46,7 @@ def predict(text, category='Not sure'):
     flagged for review if confidence is below THRESHOLD, or if the model is confident the
     report belongs to a different service than the one the citizen picked.
     """
-    clf = model(); probs = clf.predict_proba([text])[0]; classes = list(clf.classes_)
+    clf = model(); probs = clf.predict_proba([text])[0]; classes = [str(c) for c in clf.classes_]
     order = sorted(range(len(classes)), key=lambda i: -probs[i])
     allowed = [i for i in order if SERVICE_OF[classes[i]] == category] or order
     best = allowed[0]; kind = classes[best]; confidence = float(probs[best])

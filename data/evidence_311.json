@@ -1,0 +1,106 @@
+{
+  "source": "St. Louis CSB (311) export csb.zip, file 2025.csv",
+  "requests": 135709,
+  "problem_codes": 273,
+  "groups": 32,
+  "status": {
+    "CLOSED": 114042,
+    "CANCEL": 16009,
+    "NEW": 2034,
+    "DISPTCH": 1952,
+    "PENDING": 860,
+    "INSPECT": 640
+  },
+  "caller_types": {
+    "WEB": 61320,
+    "PHONE": 35175,
+    "NSO": 18155,
+    "INDETERMINATE": 15864,
+    "blank": 2747,
+    "TWITTER": 1300
+  },
+  "bulk_close_timestamps_excluded": 1,
+  "mapped_requests": 24359,
+  "by_type": {
+    "Pothole": {
+      "requests": 7236,
+      "cancelled": 1023,
+      "closed_with_time": 6210,
+      "median_days": 9.8,
+      "p90_days": 37.8,
+      "share_over_7_days": 0.61
+    },
+    "Streetlight failure": {
+      "requests": 7054,
+      "cancelled": 648,
+      "closed_with_time": 6355,
+      "median_days": 2.8,
+      "p90_days": 148.1,
+      "share_over_7_days": 0.394
+    },
+    "Damaged pavement": {
+      "requests": 3410,
+      "cancelled": 407,
+      "closed_with_time": 2480,
+      "median_days": 11.0,
+      "p90_days": 165.1,
+      "share_over_7_days": 0.541
+    },
+    "Road obstruction": {
+      "requests": 2466,
+      "cancelled": 946,
+      "closed_with_time": 1008,
+      "median_days": 9.1,
+      "p90_days": 193.0,
+      "share_over_7_days": 0.543
+    },
+    "Signal malfunction": {
+      "requests": 1592,
+      "cancelled": 82,
+      "closed_with_time": 1506,
+      "median_days": 0.8,
+      "p90_days": 23.1,
+      "share_over_7_days": 0.165
+    },
+    "Water main break": {
+      "requests": 1091,
+      "cancelled": 69,
+      "closed_with_time": 891,
+      "median_days": 0.2,
+      "p90_days": 39.2,
+      "share_over_7_days": 0.194
+    },
+    "Water outage": {
+      "requests": 404,
+      "cancelled": 23,
+      "closed_with_time": 297,
+      "median_days": 0.2,
+      "p90_days": 0.9,
+      "share_over_7_days": 0.04
+    },
+    "Low pressure": {
+      "requests": 401,
+      "cancelled": 33,
+      "closed_with_time": 325,
+      "median_days": 0.4,
+      "p90_days": 4.3,
+      "share_over_7_days": 0.089
+    },
+    "Signal outage": {
+      "requests": 379,
+      "cancelled": 34,
+      "closed_with_time": 345,
+      "median_days": 0.5,
+      "p90_days": 2.4,
+      "share_over_7_days": 0.02
+    },
+    "Water leak": {
+      "requests": 326,
+      "cancelled": 13,
+      "closed_with_time": 266,
+      "median_days": 0.7,
+      "p90_days": 46.6,
+      "share_over_7_days": 0.173
+    }
+  }
+}

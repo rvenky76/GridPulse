@@ -1,1 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css"><title>CivicSync</title></head><body><header><h1>CivicSync</h1><p>One app. Connected services.</p></header><main><p class="notice">Local simulation only. No utility or city is contacted. For immediate danger call 911; use official provider channels for real service issues.</p><nav><button id="home">Report</button><button id="track">My reports</button></nav><section id="report"><h2>How can we help?</h2><form id="form"><label>Service<select id="category"><option>Not sure</option><option>Electricity</option><option>Road maintenance</option><option>Traffic infrastructure</option><option>Water services</option></select></label><label>Describe the issue<textarea id="description" required minlength="3" maxlength="1000"></textarea></label><label>Incident location (use fictional data)<input id="location" required minlength="2" maxlength="200"></label><button type="button" id="gps">Use device location (optional)</button><small id="geo"></small><button>Submit demo report</button></form></section><section id="tracking" hidden><h2>My reports</h2><div id="list"></div><div id="detail"></div></section><p role="status" id="message"></p></main><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3b5f">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css">
+<title>CivicSync</title>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">C</span>
+    <div><h1>CivicSync</h1><p>Report once. Stay informed.</p></div>
+  </div>
+  <span class="pill">Demo</span>
+</header>
+
+<div class="guide" aria-live="polite">
+  <ol id="flow" class="flow" aria-label="CivicSync stages"></ol>
+  <p id="stagehelp"></p>
+</div>
+
+<main id="content">
+  <section id="report" aria-labelledby="report-title">
+    <h2 id="report-title">What is the problem?</h2>
+    <form id="form" novalidate>
+      <div id="danger" hidden></div>
+      <label for="description">Describe it in your own words</label>
+      <textarea id="description" required minlength="3" maxlength="1000" rows="4" placeholder="Example: There is a big pothole near the school entrance."></textarea>
+      <div id="examples" class="chips" aria-label="Example reports"></div>
+
+      <label for="location">Where is it?</label>
+      <input id="location" required minlength="2" maxlength="200" autocomplete="off" placeholder="Street, intersection or landmark">
+      <button type="button" id="gps" class="link" aria-describedby="geo">Use my current location</button>
+      <small id="geo" class="muted" role="status"></small>
+
+      <button id="submit" class="primary big">Send report</button>
+      <p class="fine">Demo only: no real city or utility is contacted. Use made-up places. In an emergency, call 911.</p>
+    </form>
+  </section>
+
+  <section id="result" hidden aria-live="polite"></section>
+
+  <section id="tracking" hidden aria-labelledby="track-title">
+    <div id="listview">
+      <div class="row between"><h2 id="track-title">My reports</h2><small id="updated" class="muted"></small></div>
+      <div id="list"></div>
+    </div>
+    <div id="detail" hidden></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button id="tab-report" aria-current="page"><span aria-hidden="true">＋</span>New report</button>
+  <button id="tab-track"><span aria-hidden="true">☰</span>My reports<b id="badge" hidden></b></button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

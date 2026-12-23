@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicSync AI - 2027 Presidential SI Challenge</title>
+<style>
+@page { size: Letter; margin: 0.7in 0.8in 0.75in 0.8in;
+  @bottom-right { content: "CivicSync AI  |  " counter(page); font: 12pt "Segoe UI", Calibri, Arial, sans-serif; color: #4b5d6b; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font: 12pt/1.32 "Segoe UI", Calibri, Arial, sans-serif; color: #17293a; }
+section { break-after: page; }
+section:last-child { break-after: auto; }
+.kicker { font-size: 12pt; font-weight: 700; letter-spacing: .06em; color: #12818f; text-transform: uppercase; margin: 0 0 2pt; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 8pt; color: #0f3b5f; }
+h2 { font-size: 14pt; margin: 10pt 0 3pt; color: #12818f; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin: 0 0 2pt; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 7pt; font-size: 12pt; }
+th { background: #0f3b5f; color: #fff; text-align: left; padding: 3pt 6pt; font-weight: 600; }
+td { padding: 3pt 6pt; border-bottom: 1px solid #d6e0e8; vertical-align: top; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.team { color: #a3480f; font-style: italic; }
+.note { color: #4b5d6b; }
+.box { border: 1.5px solid #c9d8e3; border-radius: 6pt; padding: 6pt 9pt; margin: 6pt 0; background: #f4f8fb; }
+.flow { display: flex; gap: 4pt; margin: 6pt 0 8pt; }
+.flow div { flex: 1; text-align: center; background: #e6f0f7; border-radius: 5pt; padding: 5pt 2pt; font-weight: 700; color: #0f3b5f; }
+.title-top { margin-top: 0.4in; }
+.title h1 { font-size: 40pt; margin: 18pt 0 4pt; }
+.title .sub { font-size: 18pt; color: #2c4458; margin: 0 0 6pt; }
+.title .tag { font-size: 13pt; font-style: italic; margin-bottom: 30pt; }
+.title h2 { margin-top: 18pt; }
+a { color: #0f5f8f; }
+.small-gap p { margin-bottom: 4pt; }
+</style>
+</head>
+<body><section>
+  <p class="kicker">03 / The Solution</p>
+  <h1>One citizen journey in six stages</h1>
+  <p>Each screen of the app shows which of six stages the citizen is in and what it is for.</p>
+  <div class="flow"><div>Detect</div><div>Analyze</div><div>Predict</div><div>Inform</div><div>Verify</div><div>Learn</div></div>
+  <table>
+    <tr><th style="width:17%">Stage</th><th>What the prototype does today</th></tr>
+    <tr><td><b>Detect</b></td><td>The citizen answers two questions: what is wrong, and where. GPS is optional. If the wording suggests danger, a red warning to call 911 appears before the report is sent.</td></tr>
+    <tr><td><b>Analyze</b></td><td>The trained classifier picks one of 12 incident types and the responsible team, with a confidence level and key words. Below 45% confidence, or if it conflicts with the citizen's choice, a person reviews it. Duplicate detection suggests earlier reports of the same problem.</td></tr>
+    <tr><td><b>Predict</b></td><td>After assessment, the app shows a repair window: the 10th to 90th percentile of 2024 St. Louis closure times for that type, and names the source. Electricity uses demo history because the city does not handle it. With fewer than 20 past examples, no estimate is shown.</td></tr>
+    <tr><td><b>Inform</b></td><td>A progress tracker and update feed refresh automatically. Operators change status in the dashboard and the citizen's screen updates within about 10 seconds.</td></tr>
+    <tr><td><b>Verify</b></td><td>Only after a repair is marked verified can the citizen answer "Is your problem fixed?". "No" reopens the report for follow-up instead of closing it.</td></tr>
+    <tr><td><b>Learn</b></td><td>Feedback is grouped into themes (slow updates, not fixed, repeat reports) with suggested actions for operators. Nothing changes automatically yet.</td></tr>
+  </table>
+  <h2>Demonstration scenario</h2>
+  <p>A parent reports "a massive pothole by the school drop-off"; CivicSync routes it to public works. A second parent's report at "Oak Street and 5th Street" (not "Oak St &amp; 5th") is shown as a likely duplicate, with reasons. A neighbor writing "a downed power line is sparking" sees a 911 warning at once. After the repair is verified, the first parent answers "No, still a problem" and the report reopens.</p>
+  <h2>Architecture</h2>
+  <p>Mobile web app (installable PWA) → FastAPI backend (classifier, emergency and duplicate detectors, estimator) → one SQLite database ← Streamlit dashboard. Runs locally; no paid services or API keys.</p>
+</section></body></html>

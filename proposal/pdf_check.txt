@@ -1,0 +1,5 @@
+browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+pdf: c:\projects\CivicSync_AI_Mobile\CivicSync_3\proposal\CivicSync_AI_Proposal.pdf
+pages: 11 (limit 11: title page + 10)
+size MB: 0.19 (limit 30)
+RESULT: OK

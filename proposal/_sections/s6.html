@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicSync AI - 2027 Presidential SI Challenge</title>
+<style>
+@page { size: Letter; margin: 0.7in 0.8in 0.75in 0.8in;
+  @bottom-right { content: "CivicSync AI  |  " counter(page); font: 12pt "Segoe UI", Calibri, Arial, sans-serif; color: #4b5d6b; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font: 12pt/1.32 "Segoe UI", Calibri, Arial, sans-serif; color: #17293a; }
+section { break-after: page; }
+section:last-child { break-after: auto; }
+.kicker { font-size: 12pt; font-weight: 700; letter-spacing: .06em; color: #12818f; text-transform: uppercase; margin: 0 0 2pt; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 8pt; color: #0f3b5f; }
+h2 { font-size: 14pt; margin: 10pt 0 3pt; color: #12818f; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+li { margin: 0 0 2pt; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 7pt; font-size: 12pt; }
+th { background: #0f3b5f; color: #fff; text-align: left; padding: 3pt 6pt; font-weight: 600; }
+td { padding: 3pt 6pt; border-bottom: 1px solid #d6e0e8; vertical-align: top; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.team { color: #a3480f; font-style: italic; }
+.note { color: #4b5d6b; }
+.box { border: 1.5px solid #c9d8e3; border-radius: 6pt; padding: 6pt 9pt; margin: 6pt 0; background: #f4f8fb; }
+.flow { display: flex; gap: 4pt; margin: 6pt 0 8pt; }
+.flow div { flex: 1; text-align: center; background: #e6f0f7; border-radius: 5pt; padding: 5pt 2pt; font-weight: 700; color: #0f3b5f; }
+.title-top { margin-top: 0.4in; }
+.title h1 { font-size: 40pt; margin: 18pt 0 4pt; }
+.title .sub { font-size: 18pt; color: #2c4458; margin: 0 0 6pt; }
+.title .tag { font-size: 13pt; font-style: italic; margin-bottom: 30pt; }
+.title h2 { margin-top: 18pt; }
+a { color: #0f5f8f; }
+.small-gap p { margin-bottom: 4pt; }
+</style>
+</head>
+<body><section>
+  <p class="kicker">04 / Safety</p>
+  <h1>Physical safety, emotional safety and data security</h1>
+  <p>CivicSync is a demonstration. It does not contact any city department or utility, and the app says so. It must never replace 911 or official service channels.</p>
+  <table>
+    <tr><th style="width:24%">Risk</th><th>What we built or decided</th></tr>
+    <tr><td>Immediate danger</td><td>Emergency detection for downed or sparking lines, gas smells, fire or smoke, injuries, flooding around people or cars, and sinkholes. The citizen sees a red "call 911" warning with short advice while typing; operators see these reports first. It ignores negations ("no smoke") and "fire hydrant". It can miss unusual wording, and it warns too often rather than too rarely.</td></tr>
+    <tr><td>Unsafe water claims</td><td>Every water update states that restored service does not prove the water is safe to drink. Only the water authority can issue or lift an advisory [8].</td></tr>
+    <tr><td>Wrong or misleading AI output</td><td>The classifier shows its confidence and sends uncertain reports to a person. Repair windows are labeled as estimates and withheld when evidence is thin. Duplicates are suggestions with reasons and are never merged automatically.</td></tr>
+    <tr><td>False "fixed" messages</td><td>A repair must be explicitly verified before the citizen is asked, and a "No" reopens the report. In simulation, all 32 failed repairs were reopened.</td></tr>
+    <tr><td>Emotional safety</td><td>Calm, plain language; no blame; no promises. Feedback is optional, and the app says clearly when a person will review a report.</td></tr>
+    <tr><td>Data security and privacy</td><td>Only fictional data is entered. GPS is optional and needs permission. Data stays in a local file. The public 311 file contains street addresses, so we used it only for totals and tests and did not republish it. There is no login yet, so the demo must not be put online.</td></tr>
+    <tr><td>Fairness and access</td><td>Large tap targets, keyboard focus outlines, screen-reader labels, dark mode and reduced motion. Not yet tested with assistive-technology users or in other languages.</td></tr>
+  </table>
+  <h2>How the team worked together on safety</h2>
+  <p class="team">[TEAM: who reviewed the emergency phrases and the 911 wording, what you tested yourselves, what you changed as a result, and how the Team Leader supervised the use of data and AI tools.]</p>
+  <p>Before any real pilot: sign-in and separate operator roles, encryption, data retention and deletion rules, consent, audit logs and a security review.</p>
+</section></body></html>
