@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CivicSync</string>
+    <string name="title_activity_main">CivicSync</string>
+    <string name="package_name">org.gridpulse.civicsync</string>
+    <string name="custom_url_scheme">org.gridpulse.civicsync</string>
+</resources>

@@ -1,5 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
+const API_BASE = (window.CIVICSYNC_API_BASE || '').replace(/\/+$/, '');
 
 const FLOW = ['Detect', 'Analyze', 'Predict', 'Inform', 'Verify', 'Learn'];
 const HELP = {
@@ -79,6 +80,7 @@ let outbox = JSON.parse(localStorage.getItem('civicOutbox') || '[]');
 let confirmedIncidents = JSON.parse(localStorage.getItem('civicConfirmed') || '[]');
 let simOffline = false, recognizer = null, listening = false;
 let cache = {}, openId = null, tab = 'report', lastSignature = '', rating = 0;
+let installPrompt = null;
 
 /* ---------- DOM & Format Helpers ---------- */
 function h(tag, props, ...kids) {
@@ -141,7 +143,7 @@ function localSafetyCheck(text) {
 
 async function api(path, body) {
   if (simOffline) throw TypeError('Simulated storm signal loss');
-  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const r = await fetch(API_BASE + '/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   if (!r.ok) {
     let detail = '';
     try { const j = await r.json(); detail = typeof j.detail === 'string' ? j.detail : ''; } catch (e) { /* ignore */ }
@@ -872,5 +874,22 @@ refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 10000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js?v=10').then(reg => reg.update()).catch(() => {});
+  navigator.serviceWorker.register('/sw.js?v=11').then(reg => reg.update()).catch(() => {});
 }
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  $('install-app').hidden = false;
+});
+$('install-app').addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  $('install-app').hidden = true;
+});
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  $('install-app').hidden = true;
+  toast('CivicSync installed on this device.');
+});

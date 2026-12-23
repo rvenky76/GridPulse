@@ -1,7 +1,7 @@
-const CACHE = 'civicsync-shell-v10';
+const CACHE = 'civicsync-shell-v12';
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/style.css?v=10', '/app.js?v=10', '/manifest.json'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/style.css?v=11', '/app.js?v=12', '/capacitor-config.js', '/manifest.json', '/icon.svg', '/icon-192.png', '/icon-512.png'])));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(

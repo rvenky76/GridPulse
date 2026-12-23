@@ -152,6 +152,16 @@ button.preset-btn {
   white-space: nowrap;
 }
 button.preset-btn:hover { background: rgba(11, 45, 72, 0.8); }
+button.install-btn {
+  font-size: 0.72rem;
+  font-weight: 750;
+  border-radius: 99px;
+  padding: 6px 10px;
+  background: #e0fbff;
+  color: #0b2d48;
+  white-space: nowrap;
+}
+button.install-btn:hover { background: #fff; }
 
 /* ---- 6-Stage Stepper ---- */
 .guide { max-width: 560px; margin: 0 auto; padding: 13px 16px 0; }

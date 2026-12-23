@@ -1,1 +1,32 @@
-{"name":"CivicSync — GridPulse AI Citizen App","short_name":"CivicSync","start_url":"/","display":"standalone","background_color":"#f1f5f9","theme_color":"#0b2d48","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+	"id": "/",
+	"name": "CivicSync — GridPulse AI Citizen App",
+	"short_name": "CivicSync",
+	"description": "Report and track local service issues with CivicSync.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait",
+	"background_color": "#f1f5f9",
+	"theme_color": "#0b2d48",
+	"icons": [
+		{
+			"src": "/icon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any"
+		},
+		{
+			"src": "/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		}
+	]
+}

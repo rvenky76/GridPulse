@@ -3,7 +3,8 @@
 A short, supervised test with 5 to 8 volunteers. About 20 minutes per person. Run it with the Team Leader or another adult present. Use made-up places and problems only.
 
 ## Before you start
-- Start the app (`python -m uvicorn mobile_api:app --port 8000` and `python -m streamlit run app.py`) and open http://localhost:8000 on the test device.
+- Start the app with a disposable test database (`GRIDPULSE_MOBILE_DB`) and keep Uvicorn bound to `127.0.0.1`. For an Android phone, connect over USB, run `adb reverse tcp:8000 tcp:8000`, and open http://localhost:8000 in Chrome. Install CivicSync from Chrome’s menu or the in-app Install button. See the Android setup in the README.
+- Keep the USB cable connected and the API running during the phone test. Never expose this unauthenticated demo server to a LAN/public tunnel; use made-up locations and do not capture real people or personal details.
 - Use a fresh browser profile or clear site data so earlier reports don't show.
 - One team member reads the script; another takes notes and times each task. The operator runs the dashboard (or the "Demo controls" in the app) when a task needs a status change.
 - Try to include at least one older adult and one person who has never seen the app.

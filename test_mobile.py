@@ -8,6 +8,52 @@ class MobileTests(unittest.TestCase):
  def tearDown(self):self.tmp.cleanup()
  def report(self):return self.c.post('/api/reports',json={'description':'Large pothole','location':'Demo road'}).json()
  def test_shell(self):self.assertEqual(self.c.get('/').status_code,200)
+ def test_pwa_manifest_icons_are_served(self):
+  manifest=self.c.get('/manifest.json')
+  self.assertEqual(manifest.status_code,200)
+  data=manifest.json()
+  self.assertEqual(data['display'],'standalone')
+  self.assertEqual(data['start_url'],'/')
+  icons=data['icons']
+  sizes={icon.get('sizes') for icon in icons}
+  self.assertTrue({'any','192x192','512x512'}.issubset(sizes))
+  raster_icons={icon['sizes']:icon for icon in icons if icon['src'].endswith('.png')}
+  self.assertEqual(raster_icons['192x192']['src'],'/icon-192.png')
+  self.assertEqual(raster_icons['512x512']['src'],'/icon-512.png')
+  for icon in icons:
+   response=self.c.get(icon['src'])
+   self.assertEqual(response.status_code,200)
+   self.assertTrue(response.headers['content-type'].startswith(icon['type']))
+   if icon['src']=='/icon.svg': self.assertIn('width="512" height="512"',response.text)
+ def test_service_worker_precaches_app_icons(self):
+  worker=self.c.get('/sw.js').text
+  self.assertIn('/icon.svg',worker)
+  self.assertIn('/icon-192.png',worker)
+  self.assertIn('/icon-512.png',worker)
+ def test_android_install_prompt_is_wired(self):
+  shell=self.c.get('/').text
+  script=self.c.get('/app.js').text
+  config=self.c.get('/capacitor-config.js').text
+  self.assertIn('id="install-app"',shell)
+  self.assertIn("beforeinstallprompt",script)
+  self.assertIn('http://127.0.0.1:8000',config)
+  self.assertIn('API_BASE + \'/api/\'',script)
+ def test_capacitor_api_origin_is_allowed_for_preflight(self):
+  response=self.c.options('/api/reports',headers={
+   'Origin':'https://localhost',
+   'Access-Control-Request-Method':'POST',
+   'Access-Control-Request-Headers':'content-type',
+  })
+  self.assertEqual(response.status_code,200)
+  self.assertEqual(response.headers.get('access-control-allow-origin'),'https://localhost')
+  self.assertIn('POST',response.headers.get('access-control-allow-methods',''))
+ def test_untrusted_web_origin_is_not_allowed(self):
+  response=self.c.options('/api/reports',headers={
+   'Origin':'https://untrusted.example',
+   'Access-Control-Request-Method':'POST',
+   'Access-Control-Request-Headers':'content-type',
+  })
+  self.assertNotIn('access-control-allow-origin',response.headers)
  def test_classification(self):self.assertEqual(self.report()['kind'],'Pothole')
  def test_duplicate(self):self.report();self.assertEqual(len(self.report()['candidate_ids']),1)
  def test_verification(self):

@@ -46,6 +46,43 @@ py -m uvicorn mobile_api:app --host 127.0.0.1 --port 8000
 py -m streamlit run app.py
 ```
 
+### 3a. Install and Test CivicSync on an Android Phone (USB)
+The citizen app is an installable PWA; no APK or native app build is required. For a private phone test, keep the API bound to the computer only and use Android Debug Bridge (ADB) USB reverse forwarding:
+
+1. Install Android Platform Tools, enable **Developer options → USB debugging** on the phone, connect it by USB, and approve the computer prompt.
+2. In PowerShell, start the API with a separate throwaway test database:
+  ```powershell
+  $env:GRIDPULSE_MOBILE_DB = "$env:TEMP\civicsync-android-test.sqlite3"
+  py -m uvicorn mobile_api:app --host 127.0.0.1 --port 8000
+  ```
+3. In a second PowerShell window, forward the port and confirm the phone is connected:
+  ```powershell
+  adb devices
+  adb reverse tcp:8000 tcp:8000
+  ```
+4. Open **http://localhost:8000** in Chrome on the Android phone. Use the app’s **Install** button if Chrome offers it, or Chrome’s menu → **Install app** / **Add to Home screen**, then launch CivicSync from its new home-screen icon.
+5. Test a made-up report, GPS/camera permission prompts, live tracking, and the Offline → Online queue. Keep the USB cable attached and the API terminal running during the session.
+
+This setup intentionally does not expose the unauthenticated demo API to the Wi-Fi network or internet. Do not use real addresses, names, photos, or other personal information. For multiple devices away from USB, use a protected staging environment with authentication and HTTPS—not a public tunnel to this demo server.
+
+### 3b. Build the Android APK
+The APK wraps the existing citizen interface in a Capacitor Android WebView; the FastAPI backend remains on the computer. Building requires **Android Studio / Android SDK Platform 35 + Build Tools**, **JDK 21**, and **Node.js 22+**. Install Android Studio and accept the Android SDK licenses through its setup wizard, then from the repository root:
+
+```powershell
+npm install
+npm run android:build
+```
+
+The debug APK is written to `android\app\build\outputs\apk\debug\app-debug.apk`. To install over USB, start the disposable-database API as shown above, then run:
+
+```powershell
+adb devices
+adb reverse tcp:8000 tcp:8000
+adb install -r android\app\build\outputs\apk\debug\app-debug.apk
+```
+
+The phone can then launch **CivicSync** from its app drawer. The APK’s debug configuration calls the computer at `127.0.0.1:8000` through ADB reverse forwarding. Cleartext/mixed-content access is allowed only in the debug APK and restricted to localhost; do not make a release build from this test configuration or publish the unauthenticated API.
+
 ### 4. Run Tests & Reproducible Benchmarks
 ```powershell
 py -m unittest -v          # 120 automated unit & integration tests

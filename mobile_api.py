@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from services import SERVICES, train
@@ -22,6 +23,12 @@ from functools import lru_cache
 DB=os.getenv('GRIDPULSE_MOBILE_DB') or os.getenv('GridPulse_MOBILE_DB') or str(Path(__file__).with_name('GridPulse.sqlite3'))
 STAGES=['Received','Assessed','Repair scheduled','In progress','Verified']
 app=FastAPI(title='GridPulse AI — CivicSync Citizen API')
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=['https://localhost'],
+    allow_methods=['GET','POST'],
+    allow_headers=['Content-Type'],
+)
 class Report(BaseModel):
     description:str=Field(min_length=3,max_length=1000)
     location:str=Field(min_length=2,max_length=200)
@@ -179,7 +186,7 @@ def _create_report(description:str,location:str,category:str='Not sure',lat:floa
 @app.middleware('http')
 async def _no_stale_static(request,call_next):
     resp=await call_next(request)
-    if request.url.path in ('/','/index.html','/style.css','/app.js','/sw.js'):
+    if request.url.path in ('/','/index.html','/style.css','/app.js','/sw.js','/capacitor-config.js'):
         resp.headers['Cache-Control']='no-cache, must-revalidate'
     return resp
 
