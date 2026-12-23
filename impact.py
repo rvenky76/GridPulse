@@ -25,7 +25,7 @@ Run on every read, so priorities and arrival estimates always reflect the curren
 All weights, radii, reporting rate, travel speed and work times are illustrative assumptions, not fitted
 to data. There is no real crew feed: crew rosters and positions are simulated and editable in the dashboard.
 """
-import math
+import math, re
 from datetime import datetime, timedelta, timezone
 from duplicates import distance_m, has_gps, text_place_score
 
@@ -47,11 +47,24 @@ RADIUS_AREA_M, RADIUS_POINT_M = 600, 150
 OPEN = {'Received', 'Assessed', 'Repair scheduled', 'In progress', 'Follow-up'}
 QUEUED = {'Received', 'Assessed', 'Repair scheduled', 'Follow-up'}
 
-DEFAULT_CREWS = [  # (id, team, base lat, base lon) - simulated, around central St. Louis
-    ('E1', 'Electric utility', 38.627, -90.199), ('E2', 'Electric utility', 38.590, -90.260), ('E3', 'Electric utility', 38.670, -90.240),
-    ('P1', 'Public works', 38.620, -90.230), ('P2', 'Public works', 38.660, -90.280), ('P3', 'Public works', 38.580, -90.300),
-    ('T1', 'Traffic operations', 38.630, -90.210), ('T2', 'Traffic operations', 38.600, -90.270),
-    ('W1', 'Water utility', 38.640, -90.220), ('W2', 'Water utility', 38.610, -90.290)]
+DEFAULT_CREWS = [  # (id, team, base lat, base lon) - regional St. Louis City + West County depots
+    ('E1', 'Electric utility', 38.6631, -90.5771), ('E2', 'Electric utility', 38.6412, -90.4637), ('E3', 'Electric utility', 38.6270, -90.1994),
+    ('P1', 'Public works', 38.5950, -90.5462), ('P2', 'Public works', 38.7131, -90.4298), ('P3', 'Public works', 38.6348, -90.2336),
+    ('T1', 'Traffic operations', 38.6365, -90.4432), ('T2', 'Traffic operations', 38.6401, -90.2295),
+    ('W1', 'Water utility', 38.6712, -90.4426), ('W2', 'Water utility', 38.5892, -90.2411)]
+CREW_NAMES = {
+    'E1': 'Chesterfield Substation', 'E2': 'Town & Country Depot', 'E3': 'Downtown St. Louis Grid',
+    'P1': 'Ballwin Yard', 'P2': 'Maryland Heights Base', 'P3': 'Midtown Operations',
+    'T1': 'I-64 / I-270 Hub', 'T2': 'Grand Center Hub',
+    'W1': 'Creve Coeur Plant', 'W2': 'South City Plant'}
+CRITICAL_FACILITIES = [  # (name, lat, lon, radius_m) - hospitals, dialysis, schools and cooling centers
+    ("St. Luke's Hospital", 38.6548, -90.4485, 500),
+    ('Mercy Medical Center', 38.6472, -90.4425, 500),
+    ('Parkway West School', 38.6155, -90.5330, 450),
+    ('Chesterfield Cooling Ctr', 38.6615, -90.5620, 450),
+    ('Barnes-Jewish Hospital', 38.6355, -90.2645, 500)]
+FACILITY_WORDS = re.compile(
+    r'\b(hospital|dialysis|nursing home|senior center|cooling center|medical center|school drop-?off|school entrance|elementary school)\b', re.I)
 
 def related(a, b):
     if not a or not b: return True                 # untyped report in the same service: place and time decide
@@ -95,10 +108,24 @@ def center(rows):
     g = [r for r in rows if has_gps(r)]
     return dict(lat=sum(r['lat'] for r in g) / len(g), lon=sum(r['lon'] for r in g) / len(g)) if g else None
 
+def critical_facility(rows, place=None):
+    """Return nearby critical infrastructure name if within radius or explicitly mentioned."""
+    if place:
+        for name, lat, lon, rad in CRITICAL_FACILITIES:
+            if distance_m(place, {'lat': lat, 'lon': lon}) <= rad:
+                return name
+    for r in rows:
+        m = FACILITY_WORDS.search(f"{r.get('description', '')} {r.get('location', '')}")
+        if m:
+            return m.group(0).lower()
+    return None
+
 def priority(rows, now):
-    kind = main_kind(rows); n = len(rows); reasons = []
+    kind = main_kind(rows); n = len(rows); reasons = []; place = center(rows)
     score = BASE.get(kind, 20); reasons.append(f'{kind or "Unclassified"}: base {score}')
     if any((r.get('safety') or {}).get('emergency') for r in rows): score += 30; reasons.append('emergency wording: +30')
+    fac = critical_facility(rows, place)
+    if fac: score += 15; reasons.append(f'critical facility proximity ({fac}): +15')
     extra = min(25, 5 * (n - 1))
     if extra: score += extra; reasons.append(f'{n} reports nearby: +{extra}')
     households = math.ceil(n / REPORTING_RATE) if kind in HOUSEHOLD_TYPES else None
@@ -109,7 +136,7 @@ def priority(rows, now):
     if a: score += a; reasons.append(f'open {age_h:.0f} h: +{a}')
     score = min(100, score)
     level = 'Critical' if score >= 75 else 'High' if score >= 55 else 'Medium' if score >= 35 else 'Low'
-    return dict(kind=kind, reports=n, households=households, score=score, level=level, reasons=reasons)
+    return dict(kind=kind, reports=n, households=households, facility=fac, score=score, level=level, reasons=reasons)
 
 def travel(crew, place):
     if not place: return NO_GPS_TRAVEL_MIN, 'no GPS: fixed 20 min travel assumed'
@@ -132,7 +159,7 @@ def analyze(reports, crews=None, now=None, depts=None):
         team = inc['team']; mine = [c for c in crews if c['team'] == team]
         if inc['status'] == 'In progress':
             inc.update(crew='on site', arrival_min=0, finish_min=None, note='Crew is working on it'); continue
-        if inc['status'] not in QUEUED or not team:
+        if inc['status'] not in QUEUED or not team or not inc['kind']:
             inc.update(crew=None, arrival_min=None, finish_min=None, note='Waiting for a person to review and route it'); continue
         if not mine:
             inc.update(crew=None, arrival_min=None, finish_min=None, note=f'No {team} crew on shift'); continue
@@ -144,8 +171,9 @@ def analyze(reports, crews=None, now=None, depts=None):
         crew['free'] = now + timedelta(minutes=arrive + work)
         if inc['place']: crew['lat'], crew['lon'] = inc['place']['lat'], inc['place']['lon']
         position[team] = position.get(team, 0) + 1
-        inc.update(crew=crew['id'], arrival_min=round(arrive), finish_min=round(arrive + work), queue_position=position[team],
-                   note=f'{why}; {position[team] - 1} higher-priority job(s) ahead for {team}')
+        base_label = CREW_NAMES.get(crew['id'])
+        inc.update(crew=crew['id'], crew_name=base_label, arrival_min=round(arrive), finish_min=round(arrive + work), queue_position=position[team],
+                   note=f'{why}' + (f' ({base_label})' if base_label and position[team] == 1 else '') + f'; {position[team] - 1} higher-priority job(s) ahead for {team}')
     return {rid: inc for inc in info.values() for rid in inc['ids']}
 
 def default_crews():

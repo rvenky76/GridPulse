@@ -24,8 +24,8 @@ def message(incident, status, channel, as_of, household=None, confirmed=False, q
         body += ' Restoration time is not confirmed.'
     if household is not None:
         body = 'Your household has a report associated with this incident. ' + body
-    prefix = f'CivicSync DEMO | {key} | {as_of:%Y-%m-%d %H:%M} | '
-    return dict(incident=key, household=household, channel=channel, status=status, timestamp=as_of.isoformat(), subject=f'CivicSync DEMO: {status} ({key})' if channel=='Email' else '', body=prefix+body)
+    prefix = f'GridPulse DEMO | {key} | {as_of:%Y-%m-%d %H:%M} | '
+    return dict(incident=key, household=household, channel=channel, status=status, timestamp=as_of.isoformat(), subject=f'GridPulse DEMO: {status} ({key})' if channel=='Email' else '', body=prefix+body)
 
 def recipients(groups, incident):
     return sorted({r['household_id'] for r in groups if r['incident']==incident})

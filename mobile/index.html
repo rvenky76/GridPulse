@@ -3,42 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f3b5f">
+<meta name="theme-color" content="#0b2d48">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/style.css">
-<title>CivicSync</title>
+<link rel="stylesheet" href="/style.css?v=10">
+<title>CivicSync Citizen App — Powered by GridPulse AI</title>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="topbar">
   <div class="brand">
-    <span class="logo" aria-hidden="true">C</span>
-    <div><h1>CivicSync</h1><p>Report once. Stay informed.</p></div>
+    <span class="logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+      </svg>
+    </span>
+    <div>
+      <h1>CivicSync <span>by GridPulse AI</span></h1>
+      <p>Unified Storm &amp; Municipal Citizen App</p>
+    </div>
   </div>
-  <span class="pill">Demo</span>
+  <div class="top-actions">
+    <button type="button" id="demo-reset" class="preset-btn" title="Load connected St. Louis storm surge demo scenario">⚡ Storm Demo</button>
+    <button type="button" id="net-toggle" class="pill-btn" title="Click to toggle Offline Queue mode (auto-syncs when toggled back Online)">
+      <span class="dot"></span><span id="net-label">Online</span>
+    </button>
+  </div>
 </header>
 
 <div class="guide" aria-live="polite">
   <ol id="flow" class="flow" aria-label="CivicSync stages"></ol>
-  <p id="stagehelp"></p>
+  <div class="stage-banner">
+    <p id="stagehelp"></p>
+  </div>
 </div>
 
 <main id="content">
   <section id="report" aria-labelledby="report-title">
-    <h2 id="report-title">What is the problem?</h2>
+    <div id="nearby-bar" class="nearby-wrap" hidden></div>
+
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Step 1 · Multimodal Plain-Language Triage</span>
+        <h2 id="report-title">What needs attention?</h2>
+      </div>
+    </div>
+
     <form id="form" novalidate>
       <div id="danger" hidden></div>
-      <label for="description">Describe it in your own words</label>
-      <textarea id="description" required minlength="3" maxlength="1000" rows="4" placeholder="Example: There is a big pothole near the school entrance."></textarea>
-      <div id="examples" class="chips" aria-label="Example reports"></div>
 
-      <label for="location">Where is it?</label>
-      <input id="location" required minlength="2" maxlength="200" autocomplete="off" placeholder="Street, intersection or landmark">
-      <button type="button" id="gps" class="link" aria-describedby="geo">Use my current location</button>
-      <small id="geo" class="muted" role="status"></small>
+      <fieldset class="tiles">
+        <legend>Service area <span class="opt">(optional — AI auto-detects)</span></legend>
+        <div id="tiles" role="radiogroup" aria-label="Service category"></div>
+      </fieldset>
 
-      <button id="submit" class="primary big">Send report</button>
-      <p class="fine">Demo only: no real city or utility is contacted. Use made-up places. In an emergency, call 911.</p>
+      <div class="label-row">
+        <label for="description">Describe the problem in your own words</label>
+        <div class="media-bar">
+          <button type="button" id="voice-btn" class="tool-btn" title="Speak your report hands-free">🎙️ Speak</button>
+          <button type="button" id="photo-btn" class="tool-btn" title="Attach a photo of the hazard">📷 Photo</button>
+          <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+        </div>
+      </div>
+      <textarea id="description" required minlength="3" maxlength="1000" rows="3" placeholder="Speak or type: e.g., Sparking power line across Baxter Rd, or big pothole by school drop-off…"></textarea>
+
+      <div id="photo-preview" class="photo-box" hidden></div>
+
+      <div class="chips-wrap">
+        <div class="row between">
+          <span class="chips-label">Quick-fill scenarios:</span>
+          <button type="button" id="sample-photo-btn" class="text-btn">+ Attach sample hazard photo</button>
+        </div>
+        <div id="examples" class="chips" aria-label="Example reports"></div>
+      </div>
+
+      <label for="location">Where is it located?</label>
+      <div class="loc-row">
+        <input id="location" list="stl-landmarks" required minlength="2" maxlength="200" autocomplete="off" placeholder="Start typing a St. Louis street or tap Use GPS…">
+        <datalist id="stl-landmarks"></datalist>
+        <button type="button" id="gps" class="gps-btn" aria-describedby="geo" title="Attach GPS and resolve nearest intersection">📍 Use GPS</button>
+      </div>
+      <div id="geo" class="geo-pill" role="status" hidden></div>
+
+      <button id="submit" class="primary big">Submit Report →</button>
+      <p class="fine">Demonstration system — no live utility or 911 center is contacted. For real danger, always call 911.</p>
     </form>
   </section>
 
@@ -46,7 +93,14 @@
 
   <section id="tracking" hidden aria-labelledby="track-title">
     <div id="listview">
-      <div class="row between"><h2 id="track-title">My reports</h2><small id="updated" class="muted"></small></div>
+      <div class="row between">
+        <div>
+          <span class="eyebrow">Live Dispatch &amp; Citizen Verification</span>
+          <h2 id="track-title">My Reports</h2>
+        </div>
+        <small id="updated" class="sync-tag"></small>
+      </div>
+      <div id="filters" class="filter-bar" role="tablist" aria-label="Filter reports"></div>
       <div id="list"></div>
     </div>
     <div id="detail" hidden></div>
@@ -54,11 +108,18 @@
 </main>
 
 <nav class="tabbar" aria-label="Main">
-  <button id="tab-report" aria-current="page"><span aria-hidden="true">＋</span>New report</button>
-  <button id="tab-track"><span aria-hidden="true">☰</span>My reports<b id="badge" hidden></b></button>
+  <button id="tab-report" aria-current="page">
+    <span class="nav-ico" aria-hidden="true">＋</span>
+    <span>Report Issue</span>
+  </button>
+  <button id="tab-track">
+    <span class="nav-ico" aria-hidden="true">☰</span>
+    <span>My Reports</span>
+    <b id="badge" hidden></b>
+  </button>
 </nav>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="/app.js"></script>
+<script src="/app.js?v=10"></script>
 </body>
 </html>

@@ -1,33 +1,18 @@
 DASHBOARD_EXCEPTIONS 0
 
-2026-12-23 10:07:54.839 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
-2026-12-23 10:07:58.531 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-23 10:07:58.554 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-23 10:07:58.556 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-23 10:07:58.561 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-23 10:07:58.564 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-23 10:07:58.575 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-23 11:26:25.998 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-23 11:26:26.359 Script compilation error
+Traceback (most recent call last):
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 817, in _run_script
+    code = self._script_cache.get_bytecode(script_path)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\streamlit\runtime\scriptrunner\script_cache.py", line 72, in get_bytecode
+    filebody = magic.add_magic(filebody, script_path)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\site-packages\streamlit\runtime\scriptrunner\magic.py", line 44, in add_magic
+    tree = ast.parse(code, script_path, "exec")
+  File "C:\Users\User\AppData\Local\Programs\Python\Python313\Lib\ast.py", line 54, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "C:\projects\GridPulse\app.py", line 181
+    + f"**Top alternatives:** {', '.join(f'{a[\"kind\"]} ({a[\"confidence\"]:.0%})' for a in ai['alternatives'])}"
+                                               ^
+SyntaxError: unexpected character after line continuation character

@@ -87,4 +87,24 @@ class CrewTests(unittest.TestCase):
         a = impact.analyze([rep('a', 'Pothole', 'Road maintenance', loc='Elm Ave')], one_crew('Public works'), NOW, DEPTS)
         self.assertEqual(a['a']['arrival_min'], impact.DISPATCH_MIN + impact.NO_GPS_TRAVEL_MIN)
 
+    def test_west_county_crew_serves_chesterfield_quickly(self):
+        r = rep('w', 'Power outage', 'Electricity', 38.6266, -90.5202)
+        a = impact.analyze([r], impact.default_crews(), NOW, DEPTS)
+        self.assertIn(a['w']['crew'], {'E1', 'E2'})
+        self.assertLessEqual(a['w']['arrival_min'], 30)
+
+    def test_critical_facility_proximity_boosts_priority(self):
+        far = rep('f', 'Water main break', 'Water services', 38.6300, -90.2500)
+        near_hosp = rep('h', 'Water main break', 'Water services', 38.6546, -90.4486)
+        pf = impact.priority([far], NOW)
+        ph = impact.priority([near_hosp], NOW)
+        self.assertIsNotNone(ph['facility'])
+        self.assertEqual(ph['score'], pf['score'] + 15)
+
+    def test_category_conflict_holds_crew_until_reviewed(self):
+        conflict_rep = rep('c', None, 'Water services', 38.6742, -90.4430)
+        a = impact.analyze([conflict_rep], impact.default_crews(), NOW, DEPTS)
+        self.assertIsNone(a['c']['crew'])
+        self.assertIsNone(a['c']['arrival_min'])
+
 if __name__ == '__main__': unittest.main()

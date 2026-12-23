@@ -53,7 +53,7 @@ def run():
 VOLUNTEERS = Path(__file__).with_name('data') / 'volunteer_reports.csv'
 
 def external_sets():
-    """Test text not written by the CivicSync author. Each set: (name, [(text, kind)], note)."""
+    """Test text not written by the GridPulse author. Each set: (name, [(text, kind)], note)."""
     sets = []
     city = [(t, k) for t, k, _ in category_texts()]
     if city: sets.append(('st_louis_311_category_wording', city,

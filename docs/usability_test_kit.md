@@ -1,4 +1,4 @@
-# CivicSync usability test kit
+# GridPulse usability test kit
 
 A short, supervised test with 5 to 8 volunteers. About 20 minutes per person. Run it with the Team Leader or another adult present. Use made-up places and problems only.
 

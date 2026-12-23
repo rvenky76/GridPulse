@@ -62,13 +62,13 @@ test_empty (test_prediction.PredictionTests.test_empty) ... ok
 test_invalid_rate (test_prediction.PredictionTests.test_invalid_rate) ... ok
 test_no_crews (test_prediction.PredictionTests.test_no_crews) ... ok
 test_no_label_dependency (test_prediction.PredictionTests.test_no_label_dependency) ... ok
-test_scenarios (test_prediction.PredictionTests.test_scenarios) ... /mnt/data/CivicSync_mobile/CivicSync_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc96200>
+test_scenarios (test_prediction.PredictionTests.test_scenarios) ... /mnt/data/GridPulse_mobile/GridPulse_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc96200>
   homes=[dict(household_id=f'H{i:04}',lat=38.63+r.uniform(-.025,.025),lon=-90.45+r.uniform(-.025,.025)) for i in range(800)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/mnt/data/CivicSync_mobile/CivicSync_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc971f0>
+/mnt/data/GridPulse_mobile/GridPulse_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2fc971f0>
   homes=[dict(household_id=f'H{i:04}',lat=38.63+r.uniform(-.025,.025),lon=-90.45+r.uniform(-.025,.025)) for i in range(800)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/mnt/data/CivicSync_mobile/CivicSync_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2f300a90>
+/mnt/data/GridPulse_mobile/GridPulse_3/data_generator.py:6: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7faa2f300a90>
   homes=[dict(household_id=f'H{i:04}',lat=38.63+r.uniform(-.025,.025),lon=-90.45+r.uniform(-.025,.025)) for i in range(800)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok

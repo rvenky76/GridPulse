@@ -1,4 +1,4 @@
-"""St. Louis 311 (Citizens' Service Bureau) data: mapping from city problem codes to CivicSync incident types.
+"""St. Louis 311 (Citizens' Service Bureau) data: mapping from city problem codes to GridPulse incident types.
 
 Source: https://www.stlouis-mo.gov/data/upload/data-files/csb.zip (updated weekly; one CSV per year).
 The city's DESCRIPTION / PROBLEMCODE fields are category labels chosen by the caller or the call-taker,
@@ -6,7 +6,7 @@ not the citizen's own words. Electricity is not in this data (the electric utili
 outage reporting), so Power outage and Transformer failure have no city equivalent.
 
 The mapping below is a judgment call made by reading each code's plain-English name. Codes not
-listed (trash, trees in general, signs, snow, and so on) are outside CivicSync's 12 incident types.
+listed (trash, trees in general, signs, snow, and so on) are outside GridPulse's 12 incident types.
 """
 import csv
 from pathlib import Path

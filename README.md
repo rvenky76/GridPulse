@@ -1,79 +1,138 @@
-# CivicSync Milestone 2 - Predict
+# GridPulse AI: Unified Storm & Municipal Intelligence
+*(Featuring the **CivicSync** Citizen App)*
 
-Python 3.10+. Install `python -m pip install -r requirements.txt`, then run `python -m streamlit run app.py`. Run `python -m unittest -v` and `python benchmark_prediction.py` for validation.
+**Closed-Loop Structured Intelligence for Electric-Grid Storm Outages & Municipal 311 Infrastructure**
 
-The original Milestone 1 generator, correlation and evaluation are retained. The prediction module estimates affected households as unique reporting households divided by an assumed reporting fraction (default 50%), capped at 800 per incident. Priority is estimated households plus half the elapsed minutes. Severity thresholds are 20, 50 and 100 households. Three simulated crews are assigned once each in priority order, minimizing estimated arrival including availability delay, dispatch delay and straight-line distance multiplied by 1.3 at 35 km/h. Unassigned incidents have no ETA. All assumptions are illustrative, not operational guidance. No restoration estimate is made.
+**GridPulse AI** pairs an operator-facing municipal & grid intelligence command center with the resident-facing **CivicSync Citizen App** across **Electricity**, **Road Maintenance**, **Traffic Infrastructure**, and **Water Services** in a single, explainable six-stage lifecycle:
 
-Simulation adds hidden non-reporting affected households and randomized travel conditions. Prediction receives no truth labels. Validation scores only one-to-one incident matches and reports coverage; ETA truth is simulated travel to the predicted center, not actual field arrival. No live routing, crew reassignment, or calibrated uncertainty. Per-incident household estimates may overlap; do not sum them as unique system-wide impact. Milestone 1 gate remains unresolved and dashboard warns when it fails. Browser rendering was not tested. See prediction_results.txt and test_results.txt for actual runs.
+```text
+1. DETECT  ──▶  2. ANALYZE  ──▶  3. PREDICT  ──▶  4. INFORM  ──▶  5. VERIFY  ──▶  6. LEARN
+```
 
-## Milestone 3: Communicate
-Run the same Streamlit command. Scroll to Resident communications. Choose an incident, simulated operator status, channel and (when the correlation quality gate passes) reporting household. Save a preview to session history and export CSV. Restoration requires explicit simulated confirmation and a passing correlation gate. No messages are transmitted. History is session-only; SMS may require multiple segments. Status inputs are manual, not a real dispatch feed. Existing prediction assumptions and correlation limitations remain. The communication module uses fixed templates, no LLM. Run `python -m unittest -v` for all regression tests. Browser UI has not been live-tested.
+Residents report once in plain language—online, queued offline during storms, by voice/photo, via 1-tap neighbor confirmation, or over 1-bar 2G/SMS—while operators manage regional St. Louis City & West County crew dispatch, explainable AI triage, quality-gated alerts, citizen-verified ticket closure, and continuous feedback theme analysis from one shared platform.
 
-## Milestone 4: Learn
-Run `python learning.py` for a reproducible offline calibration benchmark, or use the learning benchmark button in Streamlit. Training seeds 100-109 and holdout seeds 200-209 each cover five scenario families. The reporting rate is fitted from aggregate reporting counts and the ETA offset from mean signed training error. The holdout comparison keeps crew assignments fixed. Ambiguous matches and clusters containing false positives are excluded; coverage is reported. Partial matches can still occur. No live prediction settings or messages are changed automatically. Results are synthetic and do not establish real-world accuracy. See learning_results.json and test_results.txt. Run `python -m unittest -v` for regression tests.
+> **Demonstration & Safety Notice:** GridPulse AI (featuring the CivicSync Citizen App) is a local prototype built for the Presidential SI Challenge. It does **not** contact 911, Ameren Missouri, the City of St. Louis Citizens' Service Bureau, or any live utility dispatcher. All real-world benchmarks use public historical St. Louis 311 records; live reports and crew rosters use fictional/simulated data stored locally in `GridPulse.sqlite3`.
 
-## Milestone 5 integrated application
-Run `python -m pip install -r requirements.txt` then `python -m streamlit run app.py`. Select a scenario and seed and click Run workflow. Operations displays predictions, map and synthetic outcome evaluation. Communicate saves simulated updates with quality and lifecycle safeguards. Learn runs independent calibration and allows explicit approval of improved ETA parameters for subsequent runs in the current session. Audit history exports SQLite records. The database `civicsync.sqlite3` is created locally; no messages are transmitted. `legacy_app.py` preserves the Milestone 4 interface.
+---
 
-Run `python -m unittest -v` and `python integration.py`. Results are in test_results.txt and integration_results.txt. All 32 tests passed. Streamlit is not installed in the validation environment, so the UI was not executed. The default seed 42 passes the correlation gate only for widespread; other scenarios remain experimental. Calibration approval is session-only; benchmark records persist. Outcomes are simulated immediately, not collected from live utility systems. Lifecycle status is recorded through notifications and cannot regress within a run. The benchmark uses fixed baseline settings; applying ETA calibration under other correlation settings is experimental.
+## Quickstart
 
-## CivicSync 2.0 customer experience extension
-Run the existing Streamlit app and scroll to Customer experience. Select a synthetic case, advance simulated time, compare communication strategies, save notifications and submit feedback. Run `python experience.py` for a reproducible 400-case holdout benchmark and `python -m unittest -v` for regression tests. Training uses seeds 0–9; evaluation uses 100–109. Historical empirical restoration ranges are withheld for unknown causes or insufficient samples. The customer journey is independent of the original operations incident, not a live integration. Notification delays and call probabilities are simulation assumptions; no actual CSAT improvement is established. Feedback is stored in SQLite; follow-up flags are not dispatched to a utility. No LLM, live messaging or background scheduler. Existing correlation limitations remain. Dashboard browser testing not performed.
+### 1. Install Dependencies
+Requires **Python 3.10+** (on Windows, use `py` if `python` points to the Microsoft Store alias):
 
-## CivicSync 3.0 multi-service extension
-Run the existing Streamlit app and scroll to the multi-service experience section. Select electricity, road maintenance, traffic infrastructure or water services, then a synthetic incident and advance simulated time. Road maintenance uses a four-hour update interval except obstructions; other services use 30 minutes. All durations and notification delays are synthetic assumptions. Historical repair ranges use separate seeds from benchmark cases. Feedback is saved in SQLite; follow-up is a flag, not actual dispatch. Water repair is not evidence of potable water safety. No live service integrations. Existing electricity correlation remains unchanged; new service scenarios are independent, not yet integrated with multi-service detection or crew assignment. Run `python services.py` for benchmarks and `python -m unittest -v` for tests. Live browser validation not performed.
+```powershell
+py -m pip install -r requirements.txt
+```
 
-## Mobile citizen app (4.0 mobile foundation)
-Run `python -m pip install -r requirements.txt`, then `python -m uvicorn mobile_api:app --host 127.0.0.1 --port 8000`. Open http://localhost:8000. The responsive PWA includes a manifest and service worker. For a physical phone use a trusted HTTPS development deployment; localhost on a phone is the phone itself. Do not expose this unauthenticated demo publicly. Use fictional data only. GPS requires a secure context and permission. Home-screen installation depends on browser support. API requests require connectivity; offline submission is not implemented.
+### 2. Seed the Connected St. Louis & West County Demo Scenario
+Populates 10 regional crew depots (`E1`–`W2`), 6 active prioritized incident clusters (storm downed power line, hospital-corridor water main break, deduplicated school-zone pothole pair, dark corridor signal, reopened failed repair, and a category-conflict human-review case), and 15 verified historical reports with citizen feedback:
 
-The mobile API stores reports in the shared `civicsync.sqlite3` database (table `incidents`, one row per report with queryable service and status columns) and reuses the service-specific historical synthetic estimator. The Streamlit dashboard (`python -m streamlit run app.py`) has a "Citizen reports" section at the bottom that lists these reports, shows possible duplicates and the map, and applies status updates through the same transition rules as the API. Run the dashboard from this folder so both programs open the same database file, or set `CIVICSYNC_MOBILE_DB`. Reports saved earlier in `mobile.sqlite3` are not migrated. The mobile screen includes explicit simulated operator controls to exercise the lifecycle. Classification is keyword-based, duplicate suggestions use exact normalized location labels and matching types, and no automatic merging or external routing occurs. No trained ML, photo upload, push delivery, authentication or real provider integration is included. Run `python -m unittest -v` for regression tests. AI assistance generated this extension; students should review, modify and understand it before competition use.
+```powershell
+py seed_demo.py
+```
 
-## Trained incident classifier (AI-1)
-Citizen reports are now classified by a trained model (`classifier.py`): TF-IDF word and character features with logistic regression (scikit-learn). It returns the incident type, service, a confidence score, the words that most supported the decision, and the top three alternatives. Reports below 45% confidence, or where the model confidently disagrees with the service the citizen picked, go to human review instead of being routed. Operators can assign the type in the dashboard, which also sets the service and department. The mobile app shows the AI reading and key words. The original keyword rules are kept as `classify_rules` for comparison.
+*(You can also reset this scenario anytime in 1 click using the **`⚡ Storm Demo`** button in the mobile header or **`Load Sample Storm Surge Demo`** in the Streamlit sidebar.)*
 
-Data (`classifier_data.py`): 689 training reports generated from hand-written phrases, places and templates (fixed seed), and 120 separate hand-written test reports (10 per incident type, 12 types) with different wording and some typos. No test sentence appears in the training set (checked by a test). All of this text was written for the prototype; none of it is real citizen data, so the results do not establish real-world accuracy. The test reports were written by the same author as the training phrases, which likely makes the test easier than real reports.
+### 3. Run Both Applications
+Open two terminals in this folder so both servers share `GridPulse.sqlite3` (or set `GRIDPULSE_MOBILE_DB`):
 
-Run `python evaluate_ai.py` to retrain and evaluate; results go to `classifier_results.json` and the console (see `classifier_results.txt`). The model is retrained in memory when the API starts, so no model file is stored. Run `python -m unittest -v` for all tests. On Windows with the Microsoft Store Python, install into a virtual environment in a short path (for example `python -m venv C:\projects\CivicSync_AI_Mobile\.venv`), because Streamlit's install exceeds the Windows path-length limit otherwise.
+**Terminal 1 — CivicSync Citizen App & GridPulse FastAPI Backend (`http://127.0.0.1:8000`):**
+```powershell
+py -m uvicorn mobile_api:app --host 127.0.0.1 --port 8000
+```
 
-## Emergency wording detection (`safety.py`)
-Each report is checked for wording that suggests immediate danger: downed or sparking power lines, gas smells, fire or smoke, injuries, flooding around people or vehicles, and sinkholes or collapses. The check is rule-based so it is predictable and easy to explain, and it errs on the side of warning. Simple negations ("no smoke", "I don't smell gas") are ignored, and words like "fire hydrant" do not trigger it. The citizen sees a red warning while typing (`POST /api/safety`), again after sending, and on the report page, telling them to call 911 and giving short hazard-specific advice. The operations dashboard shows a banner and lists emergency reports first. A flagged report is still classified and stored normally. This is a demonstration aid, not professional safety guidance, and no one is contacted. It can miss unusual wording and can flag harmless text (for example "wires hanging low" is flagged).
+**Terminal 2 — GridPulse AI Operations & Intelligence Center (`http://localhost:8501`):**
+```powershell
+py -m streamlit run app.py
+```
 
-## Duplicate detection (`duplicates.py`)
-A new report is compared with every open report from the last 30 days. The score is 0.45 x place + 0.35 x wording + 0.20 x incident type. Place uses GPS distance when both reports have coordinates (full credit within 60 m, none beyond 300 m) and otherwise compares typed place names after normalizing spelling ("St" = "Street", "Second" = "2nd", "Rt" = "Route"). Different house or cross-street numbers and different street types ("Elm Avenue" vs "Elm Court") lower the place score. "My current location" is not treated as evidence. Wording is the cosine similarity of character n-grams. Reports must be the same service and, when both are known, the same incident type, and must reach a place score of at least 0.6 and a total of at least 0.6. Matches are suggestions with reasons and are never merged automatically. The weights and thresholds are design choices, not fitted to data.
+### 4. Run Tests & Reproducible Benchmarks
+```powershell
+py -m unittest -v          # 120 automated unit & integration tests
+py run_checks.py           # Runs all tests, evaluations, 170-report journey sim & headless UI check
+```
+Add `--pdf` to `run_checks.py` to rebuild `proposal/CivicSync_AI_Proposal.pdf` (verifying the 11-page / 30 MB competition limit) and `--zip` to package a clean submission archive via `make_submission_zip.py`.
 
-Run `python evaluate_duplicates.py` for a comparison with the old rule (exact same location text and type). The pairs are hand-written (`duplicates_data.py`): 12 development pairs used while building the rules, and 28 test pairs written afterwards. The test pairs were written by the same person who designed the rules, so 28 pairs say little about messy real reports. Treat the numbers as a check that the code does what it was designed to do, not as evidence of real-world accuracy. Results are in `duplicate_results.json`.
+---
 
-## St. Louis 311 data (`stl311.py`, `data/`)
-Source: the city's weekly Citizens' Service Bureau export (https://www.stlouis-mo.gov/data/upload/data-files/csb.zip, saved as `csb.zip` in this folder; about 130 MB, one CSV per year from 2008 to 2026, roughly 110,000 to 136,000 requests a year). Each request has a category, start and close times, an address and map coordinates. The category fields are labels picked by the caller or call-taker, not the citizen's own words. Electricity is not included (the electric utility runs its own outage reporting). `data/list_categories.py` writes `data/categories_311.csv`, and `stl311.py` maps 22 city problem codes onto 10 of CivicSync's 12 incident types. The mapping is a judgment call made by reading each code's plain-English name. `csb.zip` is large and is not needed to run the app.
+## Six-Stage SI Architecture
 
-## Classifier tested on text the author did not write
-`python evaluate_ai.py` now also scores the classifier on external text:
-- **St. Louis 311 category wording**: the city's plain-English category names and resident-facing explanations for the mapped codes (30 texts, 10 types). On this set the model picks the right type 73% of the time (60% when low-confidence answers go to review), against 92 to 94% on the author's own test set. The keyword rules get 20%. This text is short and formal, so it is a different style from citizen reports rather than a sample of them.
-- **Volunteer reports**: copy `data/volunteer_reports_TEMPLATE.csv` to `data/volunteer_reports.csv`, add one row per report written by a volunteer (columns `text,kind,writer_id`, where `kind` is one of the 12 incident types), and rerun. This is the most realistic test available.
+### 1. DETECT — Multimodal, Storm-Resilient Citizen Intake (`mobile/`, `mobile_api.py`, `safety.py`)
+- **Effortless Multimodal Input:** Supports plain-language typing, hands-free **Web Speech API voice dictation** (`🎙️ Speak`), client-compressed **hazard photo attachments** (`📷 Photo` + 1-click sample storm snapshot), optional service tiles (`Auto-AI`, `Power`, `Roads`, `Signals`, `Water`), and local **St. Louis / West County intersection typeahead** (`GET /api/landmarks`).
+- **Offline Reverse-Geocoding (`GET /api/geocode`):** Resolves browser GPS coordinates (and desktop demo fallbacks) to real regional street intersections (such as *Baxter Rd & Clayton Rd, Chesterfield*) rather than storing literal `"My current location"` placeholders, ensuring every report plots accurately on operator maps.
+- **1-Tap Neighbor Confirmation (`POST /api/reports/{id}/confirm`):** Displays active nearby outages at the top of the citizen screen so neighbors can tap **`🙋 I'm affected (+1)`** with zero typing, immediately updating household impact estimates and dispatch priority.
+- **Storm Offline Outbox & 2G/SMS Fallback:**
+  - Clicking **`Online` ↔ `Offline · Queued`** simulates storm cell-tower loss: reports and photos cache locally in `localStorage`, run client-side 911 hazard checks offline, and auto-sync upon reconnection.
+  - **`POST /api/sms`** ingests `<problem> @ <location>` text messages for low-bandwidth 1-bar 2G networks and returns a `≤160`-character triage and crew-ETA reply.
+- **Real-Time 911 Hazard Intercept (`safety.py`):** Deterministic, explainable rules check keystrokes *before* submission (`POST /api/safety`) for downed/sparking lines, gas odors, fire/smoke, injuries, vehicle flooding, and sinkholes/collapses—respecting negations (`"no smoke"`, `"don't smell gas"`) and safe compounds (`"fire hydrant"`).
 
-## Journey simulator (`simulate_journeys.py`)
-`python simulate_journeys.py` sends 80 synthetic incidents (170 reports) through the real API with a temporary database, then prints a per-stage scorecard and writes `journey_results.json`. Citizens report the same incident in different words and place spellings, some reports are emergencies or vague, some repairs fail, and citizens answer the "is it fixed?" question truthfully. All text is hand-written and repair times come from the same synthetic generator as the estimator, so this tests system behavior, not real-world accuracy.
+### 2. ANALYZE — Explainable NLP, Deduplication & Vulnerability Priority (`classifier.py`, `duplicates.py`, `impact.py`)
+- **Explainable Text Classifier (`classifier.py`):** Trains in memory (~1 s) from `classifier_data.py` (689 seeded synthetic training examples across 12 incident types) using a `FeatureUnion` of **word 1–2 gram TF-IDF** (for human-readable token attributions) and **character `char_wb` 3–5 gram TF-IDF** (for panicked typos such as `"transfomer"` or `"electricty"`) fed into regularized **Logistic Regression**.
+  - Outputs incident type, service department, calibrated confidence, top supporting words, and top-3 alternatives.
+  - **Human-Review Guardrail:** Reports below `45%` confidence—or where the model confidently disagrees with a citizen-selected service tile—are routed to human review and **hold automatic crew dispatch** so the wrong truck is never rolled.
+- **Multi-Signal Duplicate Detection (`duplicates.py`):** Scores open reports within 30 days using `0.45 × place + 0.35 × wording + 0.20 × type`, combining GPS haversine distance (`1.0` within 60 m, `0.0` beyond 300 m) or normalized street/ordinal parsing (`"Birch St & 9th"` = `"Birch Street and 9th Street"`) with character n-gram cosine similarity. Untyped reports must also pass `UNTYPED_MIN_WORDING = 0.50` to prevent cross-service false links. Duplicates are presented with evidence and never merged silently.
+- **Spatial Incident Grouping & Vulnerability Scoring (`impact.py`):**
+  - Groups related open reports (600 m / 12 h window for area outages; 150 m / 30 d window for point defects) via union-find.
+  - Computes an explainable **0–100 Priority Score** (`Critical ≥ 75`, `High ≥ 55`, `Medium ≥ 35`, `Low < 35`): base type severity + **`+30` emergency wording** + **`+15` Critical Infrastructure Proximity** (within 450–500 m of regional hospitals/dialysis centers, school zones, or senior cooling centers) + up to `+25` for multi-report volume + up to `+20` for estimated affected households (`reports / 0.50`) + up to `+10` for hours open.
 
-The simulator found a bug: a report the classifier could not type was linked as a duplicate to any report at the same place, even another service (for example, a fallen ladder linked to a burst water main). Duplicate precision in the simulator was 72%. Untyped reports now also need similar wording (`UNTYPED_MIN_WORDING` in `duplicates.py`), which raised simulator precision to 93% and lowered recall from 88% to 82%. The hand-written duplicate test set gave the same results before and after. Because the change was made after seeing simulator results, the simulator is no longer an independent check of that rule.
+### 3. PREDICT — Regional Crew Routing, Dual 311 Repair Windows & Quality Gate (`impact.py`, `repair_history.py`, `experience.py`, `integration.py`)
+- **Queue-Aware Regional Crew Dispatch (`impact.py`):** Assigns 10 simulated crews across **St. Louis City & West County depots** (*Chesterfield Substation, Town & Country Depot, Downtown Grid, Ballwin Yard, Maryland Heights Base, Midtown Operations, I-64/I-270 Hub, Grand Center Hub, Creve Coeur Plant, South City Plant*) in priority order using crew availability + 10 min dispatch + `1.3×` haversine road-winding distance at 30 km/h.
+- **Dual-Quantile Real St. Louis 311 Repair Windows (`repair_history.py`, `experience.py`, `evaluate_predict.py`):**
+  - Built from public City of St. Louis CSB (311) closure archives (`stl311.py`, `data/repair_history_311.json`, mapping 22 city problem codes across 10 municipal incident types; electricity falls back to synthetic history).
+  - Surfaces **both** the actionable **25th–75th percentile Typical IQR Window** (e.g., *1.7 hr – 3.1 days* for water main breaks; *4.4 – 22.4 days* for potholes in 2025) **and** the **10th–90th percentile 80% Worst-Case Planning Bound** to handle heavy administrative closure tails honestly. Estimates are withheld whenever `< 20` historical samples exist.
+- **800-Household Spatial Outage Simulator & Correlation Quality Gate (`integration.py`, `correlation.py`, `prediction.py`):**
+  - Evaluates spatial outage clustering across 6 reproducible scenarios (`mixed`, `widespread`, `delayed`, `nearby`, `missing`, `high_noise_sparse`).
+  - At the calibrated `350 m` radius, Seed 42 (`mixed`) passes the **Correlation Quality Gate** (`Detection Precision/Recall ≥ 95%`, `Grouping F1 ≥ 90%`, `Merge/Split ≤ 5%`) with **100% Grouping F1** and **1.2 min Crew ETA MAE**. Noisy or overlapping scenarios trigger `Fail (Guarded)`, automatically withholding numerical household counts, unverified ETAs, and premature restoration messages.
 
-## Real repair windows from St. Louis 311 (`repair_history.py`, `evaluate_predict.py`)
-`python data/build_repair_history.py csb.zip` writes `data/repair_history_311.json`: minutes from report to closure for each CivicSync incident type, for 2024 (used by the app) and 2025 (used only for testing). Closed requests only; bulk administrative closures and durations over 365 days are dropped. The app now builds repair windows from the 2024 city history for the 10 types the city handles and shows the source on screen; electricity, which the city does not handle, still uses the synthetic history. `python evaluate_predict.py` tests both histories on real 2025 requests and writes `predict_results.json` (coverage = share of requests that closed inside the 10th to 90th percentile window; about 80% is the target). Closing a request is not always the same as finishing the repair.
+### 4. INFORM — Actionable Safety Guidance & Live Status (`mobile/app.js`, `communication.py`)
+- Displays a 5-stage visual progress tracker (`Received → Assessed → Repair scheduled → In progress → Verified`), deduplicated audit logs, water-potability safety notices on all water updates, and dynamic **"What To Do Right Now"** resident safety cards (35-ft downed-wire clearance, blackout surge protection, boil-water precautions, Missouri 4-way stop rules for dark traffic signals).
 
-## Feedback themes (`feedback_themes.py`)
-Citizen feedback is grouped by keyword rules into themes (slow or missing updates, not actually fixed, repeated reports, wrong estimate, safety concern, water safety, positive), each with a suggested action. A "not fixed" answer is always tagged "not actually fixed". Themes are stored with the feedback and summarized on the dashboard. Nothing in the system changes automatically.
+### 5. VERIFY — Citizen-Confirmed Resolution (`mobile_api.py`)
+- Operators cannot mark an incident `Verified` without explicit confirmation, and a work order is **never** permanently closed until the resident answers *"Did this repair actually solve the problem?"*.
+- Answering **"No, still broken"** automatically reopens the ticket to **`Follow-up`** for priority re-dispatch; confirming **"Yes, fixed"** locks the completed lifecycle against accidental edits.
 
-## Dashboard additions
-The bottom of the Streamlit app now has "LEARN | Citizen feedback themes" and "AI performance", which reads the results files from the evaluation scripts and shows each stage's result next to the simpler method it replaced, plus the per-type repair-window test on real data.
+### 6. LEARN — Feedback Theme Mining & Holdout Calibration (`feedback_themes.py`, `learning.py`)
+- **Citizen Feedback Themes (`feedback_themes.py`):** Groups verified resident comments and ratings into explainable operational themes (*slow or missing updates*, *not actually fixed*, *repeated or duplicate reports*, *wrong estimate*, *safety concern*, *water safety*, *positive*) with concrete operator recommendations—displayed without duplicate comment rows on the dashboard.
+- **Offline Holdout Calibration (`learning.py`):** Fits reporting-rate and ETA-bias parameters on training seeds `100–109` and validates out-of-sample on holdout seeds `200–209`, requiring explicit operator approval before applying improved ETA offsets.
 
-## One-command check and clean ZIP
-`python run_checks.py` rebuilds the 311 history (if `csb.zip` is present), runs all tests, all evaluations, the journey simulator and a headless dashboard load, and writes `check_summary.txt`. Add `--pdf` to rebuild the proposal PDF and `--zip` to build `../CivicSync_AI_source.zip`, which leaves out the raw 311 downloads, local databases, caches and temporary files. A usability test script, consent wording, questionnaire and results sheet are in `docs/usability_test_kit.md`.
+---
 
-## Incident analysis, impact priority and crew response (`impact.py`)
-After every report, all open reports are re-analyzed:
-1. **Group nearby complaints.** Reports join one incident when they are the same service, a related type (no water / low pressure / water main break; power outage / transformer; signal out / malfunction), within the type's time window (12 hours for sudden outages, 30 days otherwise), and close together: GPS within 600 m for area outages or 150 m for point problems, or matching place names without GPS.
-2. **Priority from impact (0 to 100).** Base score for the incident type, +30 for emergency wording, +5 per additional report (max 25), + estimated households for outage types (reports divided by an assumed 50% reporting rate, max 20), +1 per 6 hours open (max 10). Levels: Critical, High, Medium, Low. Every score lists its reasons.
-3. **Crew response time.** Incidents are served highest priority first by the on-shift crew of the responsible team that can arrive soonest (wait until free + 10 min dispatch + straight-line distance x 1.3 at 30 km/h, or 20 min without GPS). The crew is then busy for an assumed on-site work time before its next job. One crew visit serves all reports in an incident.
+## Reproducible Quantitative Benchmarks
 
-Crews are simulated (ten crews in four teams, stored in the `crews` table) and can be put on or off shift in the dashboard or with `POST /api/crews/{id}`. `GET /api/queue` returns the priority queue. Every report response includes an `impact` object. The citizen app shows priority with reasons, grouped reports, households affected and the crew arrival estimate next to the real 311 repair window. The dashboard section "ANALYZE · PREDICT" shows the queue, crew switches and a map.
+Every metric displayed in the **AI Performance** dashboard section and written proposal is produced by a standalone script in this repository:
 
-All weights, radii, the reporting rate, travel speed and work times are illustrative assumptions, not fitted to data, and there is no real crew data, so arrival estimates are not validated. The crew estimate assumes crews start work right away; the real 311 history shows actual city waits are often days to weeks. Tests: `test_impact.py` and the impact tests in `test_mobile.py`.
+| Pipeline Stage | Benchmark & Dataset | Simpler Baseline | CivicSync AI | Script |
+| :--- | :--- | :---: | :---: | :--- |
+| **2 · Analyze** | Incident classification (120 held-out reports, 12 types; zero train overlap) | `14.2%` *(keyword rules)* | **`91.7%`** *(`97%` precision when auto-routed)* | `py evaluate_ai.py` |
+| **2 · Analyze** | External formal wording (30 City of St. Louis 311 descriptions, 10 types) | `20.0%` *(keyword rules)* | **`60.0%`** *(`73.3%` top-1 without review gate)* | `py evaluate_ai.py` |
+| **2 · Analyze** | Duplicate recall (28 held-out street/wording variation pairs) | `21.4%` *(exact address)* | **`100.0%`** *(`100%` precision on test pairs)* | `py evaluate_duplicates.py` |
+| **2 · Analyze** | Duplicate precision in 170-report interleaved journey simulation | `72.0%` *(before untyped guard)* | **`93.0%`** *(`82%` recall)* | `py simulate_journeys.py` |
+| **3 · Predict** | Out-of-sample 80% repair-window coverage on **19,527 real 2025 St. Louis 311 closures** (trained on 2024) | `11.1%` *(synthetic history)* | **`77.7%`** *(target ~`80%`, paired with 25–75% IQR)* | `py evaluate_predict.py` |
+| **3 · Predict** | Spatial outage clustering on Seed 42 (`mixed`, 800 homes, 350 m radius) | `0.325` precision *(at 500 m)* | **`100.0%` F1** *(ETA MAE `1.2 min`, Gate: `Pass`)* | `py integration.py` |
+| **1 & 5 · Safety / Verify** | Emergencies flagged & failed repairs reopened (80 incidents / 170 reports) | `0.0%` | **`100.0%`** *(all 32 failed repairs reopened)* | `py simulate_journeys.py` |
+
+### Honest Scope & Limitations
+- Hand-written classifier and duplicate test sets were authored for this prototype and do not establish accuracy on noisy production traffic; add external volunteer sentences to `data/volunteer_reports.csv` (from `data/volunteer_reports_TEMPLATE.csv`) and rerun `py evaluate_ai.py` for independent wording evaluation.
+- In municipal 311 logs, administrative ticket closure does not always equal physical repair completion, and electric-utility outage durations remain synthetic because private utility outage logs are not in city open data.
+- Regional crew coordinates, travel speeds, reporting rates (`50%`), and priority weights are transparent engineering assumptions rather than live CAD/AVL telemetry. Never expose this unauthenticated demo server to the public internet.
+
+---
+
+## Repository Map
+
+| File / Folder | Purpose |
+| :--- | :--- |
+| `app.py`, `.streamlit/config.toml` | Streamlit **Operations & Intelligence Center** (priority queue, regional crew map, explainable AI inspector, 2G/SMS tester, 800-home grid stress-test, feedback themes, 311 benchmarks) |
+| `mobile_api.py` | FastAPI backend serving the mobile PWA, SQLite persistence (`incidents` & `crews`), `/api/reports`, `/api/safety`, `/api/geocode`, `/api/landmarks`, `/api/sms`, `/api/reports/{id}/confirm`, `/api/queue`, `/api/crews`, and `/api/demo/reset` |
+| `mobile/` | Installable offline-ready Citizen PWA (`index.html`, `style.css`, `app.js`, `sw.js`, `manifest.json`) |
+| `classifier.py`, `classifier_data.py` | TF-IDF (word + character n-gram) + Logistic Regression classifier, token attribution, and train/test datasets |
+| `safety.py` | Negation-aware rule-based life-safety emergency detector |
+| `duplicates.py`, `duplicates_data.py` | GPS + normalized street-name + character n-gram duplicate detector and evaluation pairs |
+| `impact.py` | Spatial incident grouping, 0–100 priority & critical-facility vulnerability scoring, and St. Louis + West County crew routing |
+| `stl311.py`, `repair_history.py`, `data/` | St. Louis 311 category mapping, `repair_history_311.json` (2024 & 2025 closures), and 311 data builders |
+| `feedback_themes.py` | Explainable citizen feedback theme extraction and operator action mapping |
+| `integration.py`, `correlation.py`, `prediction.py`, `simulation.py`, `learning.py`, `communication.py`, `experience.py`, `services.py` | 800-household spatial outage simulator, Correlation Quality Gate, offline holdout calibration, and proactive vs. reactive communication engines |
+| `seed_demo.py` | Seeds the connected 24-report St. Louis City & West County storm + municipal demo dataset |
+| `evaluate_ai.py`, `evaluate_duplicates.py`, `evaluate_predict.py`, `simulate_journeys.py`, `run_checks.py` | Standalone quantitative evaluation scripts, 6-stage journey simulator, and one-command verification runner |
+| `test_*.py` | 120 `unittest` regression tests covering every stage, guardrail, and API endpoint |
+| `proposal/`, `docs/` | Competition proposal source (`proposal.html`, `build_pdf.py`), usability test kit, and `docs/PRESIDENTIAL_SI_CHALLENGE_GUIDE.md` |

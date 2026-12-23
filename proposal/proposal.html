@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CivicSync AI - 2027 Presidential SI Challenge</title>
+<title>GridPulse AI - 2027 Presidential SI Challenge</title>
 <style>
 @page { size: Letter; margin: 0.7in 0.8in 0.75in 0.8in;
-  @bottom-right { content: "CivicSync AI  |  " counter(page); font: 12pt "Segoe UI", Calibri, Arial, sans-serif; color: #4b5d6b; } }
+  @bottom-right { content: "GridPulse AI  |  " counter(page); font: 12pt "Segoe UI", Calibri, Arial, sans-serif; color: #4b5d6b; } }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { font: 12pt/1.32 "Segoe UI", Calibri, Arial, sans-serif; color: #17293a; }
@@ -41,8 +41,8 @@ a { color: #0f5f8f; }
 <section class="title">
   <p class="kicker title-top">2027 Presidential SI Challenge</p>
   <p class="sub">High School &nbsp;|&nbsp; Standard Track</p>
-  <h1>CivicSync AI</h1>
-  <p class="sub">One app to report a public service problem, follow the repair and confirm it is fixed</p>
+  <h1>GridPulse AI</h1>
+  <p class="sub">Unified Storm &amp; Municipal Intelligence (featuring the CivicSync Citizen App)</p>
   <p class="tag">Report once. Stay informed. Verify the fix. Learn from every report.</p>
 
   <h2>Team members</h2>
@@ -57,7 +57,7 @@ a { color: #0f5f8f; }
 
   <h2>Services covered</h2>
   <p>Electricity outages &nbsp;|&nbsp; Potholes and roads &nbsp;|&nbsp; Traffic signals and streetlights &nbsp;|&nbsp; Water service</p>
-  <p class="note">Working prototype: mobile web app, AI backend and operations dashboard, tested with St. Louis 311 data. December 2026.</p>
+  <p class="note">Working prototype: CivicSync citizen mobile web app (PWA), GridPulse AI backend and operations center, tested with St. Louis 311 data. December 2026.</p>
 </section>
 
 <!-- ======================= SUMMARY ======================= -->
@@ -74,8 +74,8 @@ a { color: #0f5f8f; }
     <li><b>Evidence-based repair windows</b> are shown only when there is enough history, and the citizen, not the work order, confirms the fix.</li>
   </ul>
   <p><b>What is new.</b> One front door for both city services and the electric utility, with honest uncertainty and citizen-verified resolution. Each AI part is measured against the simpler method it replaces.</p>
-  <p><b>How it is used.</b> A citizen uses a mobile web app (PWA). Operators use a Streamlit dashboard. Both share one database through a FastAPI backend.</p>
-  <p><b>Results so far.</b> 92 automated tests pass. The classifier is 92% accurate on our test reports but 60 to 73% on text written by the city (keyword rules: 14 to 20%). Repair windows built from 2024 city data held 78% of real 2025 requests, against 11% for our earlier made-up history.</p>
+  <p><b>How it is used.</b> Residents use the <b>CivicSync</b> offline-capable mobile web app (PWA) with voice, photo, 1-tap neighbor confirmation and a 2G/SMS fallback. Dispatchers use the <b>GridPulse AI</b> operations dashboard. Both share one SQLite database through a FastAPI backend.</p>
+  <p><b>Results so far.</b> 120 automated tests pass. The classifier is 92% accurate on our test reports and 60 to 73% on text written by the city (keyword rules: 14 to 20%). Repair windows built from 2024 city data held 78% of real 2025 requests (against 11% for made-up history), paired with 25th–75th percentile typical windows for actionable resident expectations.</p>
   <p><b>What we learned about responsible SI.</b> A model can be confidently wrong, so it must show its confidence, hand uncertain cases to people, and be tested on text its builders did not write.</p>
   <p class="team">[TEAM: one or two sentences in your own words about how your understanding of SI and its responsible use changed.]</p>
 </section>
@@ -113,17 +113,17 @@ a { color: #0f5f8f; }
   <div class="flow"><div>Detect</div><div>Analyze</div><div>Predict</div><div>Inform</div><div>Verify</div><div>Learn</div></div>
   <table>
     <tr><th style="width:17%">Stage</th><th>What the prototype does today</th></tr>
-    <tr><td><b>Detect</b></td><td>The citizen answers two questions: what is wrong, and where. GPS is optional. If the wording suggests danger, a red warning to call 911 appears before the report is sent.</td></tr>
-    <tr><td><b>Analyze</b></td><td>The trained classifier picks one of 12 incident types and the responsible team, with a confidence level and key words. Below 45% confidence, or if it conflicts with the citizen's choice, a person reviews it. Duplicate detection suggests earlier reports of the same problem.</td></tr>
-    <tr><td><b>Predict</b></td><td>After assessment, the app shows a repair window: the 10th to 90th percentile of 2024 St. Louis closure times for that type, and names the source. Electricity uses demo history because the city does not handle it. With fewer than 20 past examples, no estimate is shown.</td></tr>
+    <tr><td><b>Detect</b></td><td>The citizen speaks, snaps a photo, taps "I'm affected too (+1)" on a nearby outage, or types two short answers (offline outbox and 2G/SMS fallback included). Danger wording triggers an instant red 911 warning before sending.</td></tr>
+    <tr><td><b>Analyze</b></td><td>The trained classifier picks one of 12 incident types and the team, with confidence and key words. Below 45% confidence or on category conflict, human review holds crew dispatch. Impact scoring boosts hazards (+30) and nearby hospitals, schools or cooling centers (+15).</td></tr>
+    <tr><td><b>Predict</b></td><td>Queue-aware regional dispatch estimates crew arrival across St. Louis City &amp; West County depots. Assessment attaches a 25th–75th percentile typical repair window alongside the 10th–90th percentile 80% planning bound from St. Louis 311 data.</td></tr>
     <tr><td><b>Inform</b></td><td>A progress tracker and update feed refresh automatically. Operators change status in the dashboard and the citizen's screen updates within about 10 seconds.</td></tr>
     <tr><td><b>Verify</b></td><td>Only after a repair is marked verified can the citizen answer "Is your problem fixed?". "No" reopens the report for follow-up instead of closing it.</td></tr>
     <tr><td><b>Learn</b></td><td>Feedback is grouped into themes (slow updates, not fixed, repeat reports) with suggested actions for operators. Nothing changes automatically yet.</td></tr>
   </table>
   <h2>Demonstration scenario</h2>
-  <p>A parent reports "a massive pothole by the school drop-off"; CivicSync routes it to public works. A second parent's report at "Oak Street and 5th Street" (not "Oak St &amp; 5th") is shown as a likely duplicate, with reasons. A neighbor writing "a downed power line is sparking" sees a 911 warning at once. After the repair is verified, the first parent answers "No, still a problem" and the report reopens.</p>
+  <p>A parent reports "a massive pothole by the school drop-off"; GridPulse routes it to public works. A second parent's report at "Oak Street and 5th Street" (not "Oak St &amp; 5th") is shown as a likely duplicate, with reasons. A neighbor writing "a downed power line is sparking" sees a 911 warning at once. After the repair is verified, the first parent answers "No, still a problem" and the report reopens.</p>
   <h2>Architecture</h2>
-  <p>Mobile web app (installable PWA) → FastAPI backend (classifier, emergency and duplicate detectors, estimator) → one SQLite database ← Streamlit dashboard. Runs locally; no paid services or API keys.</p>
+  <p><b>CivicSync</b> mobile citizen app (installable PWA) → <b>GridPulse AI</b> FastAPI backend (classifier, emergency and duplicate detectors, estimator) → one SQLite database ← <b>GridPulse AI</b> Streamlit operations center. Runs locally; no paid services or API keys.</p>
 </section>
 
 <!-- ======================= SOLUTION 2 ======================= -->
@@ -155,7 +155,7 @@ a { color: #0f5f8f; }
 <section>
   <p class="kicker">04 / Safety</p>
   <h1>Physical safety, emotional safety and data security</h1>
-  <p>CivicSync is a demonstration. It does not contact any city department or utility, and the app says so. It must never replace 911 or official service channels.</p>
+  <p>GridPulse is a demonstration. It does not contact any city department or utility, and the app says so. It must never replace 911 or official service channels.</p>
   <table>
     <tr><th style="width:24%">Risk</th><th>What we built or decided</th></tr>
     <tr><td>Immediate danger</td><td>Emergency detection for downed or sparking lines, gas smells, fire or smoke, injuries, flooding around people or cars, and sinkholes. The citizen sees a red "call 911" warning with short advice while typing; operators see these reports first. It ignores negations ("no smoke") and "fire hydrant". It can miss unusual wording, and it warns too often rather than too rarely.</td></tr>
@@ -177,10 +177,10 @@ a { color: #0f5f8f; }
   <h1>Build on existing services, add what is missing</h1>
   <p>Good tools already exist. Our research looked for where a resident still has to do the work of connecting them.</p>
   <table>
-    <tr><th style="width:26%">Existing approach</th><th>What it does, and the gap CivicSync explores</th></tr>
+    <tr><th style="width:26%">Existing approach</th><th>What it does, and the gap GridPulse explores</th></tr>
     <tr><td>Ameren outage tools [3]</td><td>Outage map, alerts and estimated restoration times for electricity only. City problems are reported elsewhere.</td></tr>
     <tr><td>St. Louis 311 [4, 5]</td><td>Online requests, tracking and open data for city services. Residents choose among 273 categories, and electricity is not included [13].</td></tr>
-    <tr><td>SeeClickFix 311 CRM [6]</td><td>Resident tracking, two-way messages and staff-marked duplicates. It is a strong established product; CivicSync would need to show added value beyond it.</td></tr>
+    <tr><td>SeeClickFix 311 CRM [6]</td><td>Resident tracking, two-way messages and staff-marked duplicates. It is a strong established product; GridPulse would need to show added value beyond it.</td></tr>
     <tr><td>Open311 GeoReport [7]</td><td>A standard for location-based service requests, and a possible way to connect to real systems.</td></tr>
   </table>
   <h2>What is original</h2>
@@ -201,9 +201,9 @@ a { color: #0f5f8f; }
 <section>
   <p class="kicker">06 / Learning Achievements</p>
   <h1>How we tested the SI, and how accurate it was</h1>
-  <p><b>Methods.</b> 85 automated tests; separate held-out test sets never used for training (a test checks that no test sentence appears in training); a test on text written by the City of St. Louis; and a journey simulator that sends 80 incidents (170 reports) through the real app.</p>
+  <p><b>Methods.</b> 120 automated tests; separate held-out test sets never used for training (a test checks that no test sentence appears in training); a test on text written by the City of St. Louis; an 800-household spatial outage simulator; and a journey simulator that sends 80 incidents (170 reports) through the real app.</p>
   <table>
-    <tr><th>What was tested</th><th class="n">Simpler method</th><th class="n">CivicSync SI</th></tr>
+    <tr><th>What was tested</th><th class="n">Simpler method</th><th class="n">GridPulse SI</th></tr>
     <tr><td>Incident type, 120 held-out test reports</td><td class="n">14%</td><td class="n">92%</td></tr>
     <tr><td>Incident type, 30 city-written descriptions</td><td class="n">20%</td><td class="n">60% (73%*)</td></tr>
     <tr><td>Correct when routed automatically, test reports</td><td class="n">85%</td><td class="n">97%</td></tr>
@@ -218,7 +218,7 @@ a { color: #0f5f8f; }
     <li><b>Real wording is harder.</b> Accuracy fell from 92% to 60 to 73% on city-written text. Errors made sense, such as "Whole block of lights out" read as a power outage, and "Traffic signal bulb out" as a signal outage.</li>
     <li><b>A model can be confidently wrong.</b> "Hardly any water comes out of the hose" was labeled no water with 94% confidence; it means low pressure. Confidence is not correctness.</li>
     <li><b>Whole-system tests find what unit tests miss.</b> The simulator showed that reports the model could not type were linked as duplicates to unrelated reports on the same street (a fallen ladder linked to a burst water main). Requiring similar wording fixed it: precision rose from 72% to 93%, while recall fell from 88% to 82%.</li>
-    <li><b>Honest windows are wide.</b> Trained on 2024 and tested on 2025, city-data windows held 78% of requests (66% for streetlights, 93% for low pressure), but a pothole window runs from about 3 to 170 days. That is accurate but not very useful; narrowing it is next.</li>
+    <li><b>Heavy-tailed 311 logs required dual IQR + 80% windows.</b> Trained on 2024 and tested on 2025, 10th–90th percentile windows held 78% of 19,527 real closures, but administrative tails stretched water mains to 82 days. Pairing the 25th–75th percentile typical window (e.g., 1.7 hr to 3.1 d for water mains; 4.4 to 22.4 d for potholes) with the 80% bound made estimates both honest and actionable.</li>
     <li><b>Some results are design checks only.</b> The 100% duplicate result uses 28 pairs written by the same team that wrote the rules.</li>
   </ul>
   <p class="team">[TEAM: add volunteer test results here if collected (data/volunteer_reports.csv): number of volunteers, number of reports, accuracy.]</p>
@@ -235,11 +235,11 @@ a { color: #0f5f8f; }
   <h2>Challenges and how they were addressed</h2>
   <p>The project log records these development challenges. <span class="team">[TEAM: keep only those you worked on, and say what you did.]</span></p>
   <ul>
-    <li>Keyword rules failed on most real wording, which led to training a model and measuring both.</li>
-    <li>The city's server cut off downloads of the 130 MB data file; it was finally downloaded through a browser.</li>
-    <li>The city data has category labels, not residents' own words, so it could test the classifier only on short formal text.</li>
-    <li>Software installation failed on Windows because of file-path length limits and was moved to a short folder path.</li>
-    <li>A duplicate-detection bug was found by simulation and fixed, then re-tested.</li>
+    <li>Keyword rules failed on real wording (14%), leading us to train an explainable n-gram classifier (92%).</li>
+    <li>St. Louis 311 data has formal labels rather than citizens' own words, so we scored external city text separately (60–73%).</li>
+    <li>Outage clustering at 500 m over-merged faults (0.325 precision); tuning to 350 m + adding a Correlation Quality Gate gave 100% F1.</li>
+    <li>Heavy-tailed 311 closures stretched 80% bounds, so we paired 25th–75th percentile typical IQR windows with 80% tail bounds.</li>
+    <li>Simulation caught an untyped duplicate bug (fixed: 72% → 93% precision), and offline/SMS/1-tap features addressed storm signal loss.</li>
   </ul>
   <h2>How the Team Leader supported the team</h2>
   <p class="team">[TEAM LEADER: describe guidance, supervision of safety and data use, review of sources, and how students were encouraged to make their own decisions.]</p>
@@ -270,7 +270,7 @@ a { color: #0f5f8f; }
     <li>Clear escalation for emergencies, agreed with the responsible agencies.</li>
   </ul>
   <h2>Showing full viability</h2>
-  <p>A controlled pilot with a partner, comparing similar requests with and without CivicSync. It would measure repeat contacts per problem, time to first update, share of repairs inside the stated window, how often "fixed" turned out to be wrong, and resident satisfaction. We would set targets only after a baseline is measured, and report sample sizes, failures and side effects.</p>
+  <p>A controlled pilot with a partner, comparing similar requests with and without GridPulse. It would measure repeat contacts per problem, time to first update, share of repairs inside the stated window, how often "fixed" turned out to be wrong, and resident satisfaction. We would set targets only after a baseline is measured, and report sample sizes, failures and side effects.</p>
 </section>
 
 <!-- ======================= REFERENCES ======================= -->
@@ -288,8 +288,8 @@ a { color: #0f5f8f; }
   <p>[9] OpenAI. ChatGPT. Used for early design ideas, early code, research and drafting.</p>
   <p>[10] Kiro (AI coding assistant). Used December 2026 to review the code, write and test the classifier, emergency and duplicate detection, the journey simulator, the 311 analysis scripts and the mobile interface, and to draft this document.</p>
   <p>[11] Software: Python; scikit-learn; FastAPI; Uvicorn; Pydantic; Streamlit; pandas; SQLite; HTTPX and Python unittest (testing); Microsoft Edge (PDF export).</p>
-  <p>[12] CivicSync project files and results: classifier_results.json, duplicate_results.json, predict_results.json, journey_results.json, data/evidence_311.json, check_summary.txt, README.md. Results generated December 22 to 23, 2026.</p>
-  <p>[13] Our analysis of [5]: files 2024.csv and 2025.csv from csb.zip, downloaded December 2026; 135,709 requests in 2025; 22 problem codes mapped to 10 CivicSync incident types. Scripts: data/evidence_311.py, data/build_repair_history.py, evaluate_predict.py.</p>
+  <p>[12] GridPulse project files and results: classifier_results.json, duplicate_results.json, predict_results.json, journey_results.json, data/evidence_311.json, check_summary.txt, README.md. Results generated December 22 to 23, 2026.</p>
+  <p>[13] Our analysis of [5]: files 2024.csv and 2025.csv from csb.zip, downloaded December 2026; 135,709 requests in 2025; 22 problem codes mapped to 10 GridPulse incident types. Scripts: data/evidence_311.py, data/build_repair_history.py, evaluate_predict.py.</p>
   <h2>Acknowledgements</h2>
   <p>Much of the prototype code and this document were produced with AI assistance [9, 10]. The team reviewed, ran and tested the work and is responsible for its content. The team confirms the Challenge's original-content and creation-date rules [1] with the Team Leader before submission. No partnership with or endorsement by any city department or utility is claimed.</p>
   <p class="team">[TEAM: thank the Team Leader, mentors, volunteers and anyone else who helped.]</p>

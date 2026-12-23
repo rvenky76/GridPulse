@@ -18,6 +18,10 @@ class FeedbackThemeTests(unittest.TestCase):
         self.assertEqual(themes('', resolved=True, rating=1), ['unhappy, no reason given'])
         self.assertEqual(themes('', resolved=True, rating=4), [])
 
+    def test_restored_lights_came_back_not_flagged_as_unfixed(self):
+        t = themes('Crew restored power quickly, but update arrived late after lights came back.', resolved=True, rating=3)
+        self.assertNotIn('not actually fixed', t)
+
 class RepairHistoryTests(unittest.TestCase):
     def test_every_type_has_history_and_a_source(self):
         for service in ('Electricity', 'Road maintenance', 'Traffic infrastructure', 'Water services'):
@@ -40,5 +44,9 @@ class RepairHistoryTests(unittest.TestCase):
         r = evaluate_predict.run()
         self.assertTrue(r['by_type'])
         self.assertTrue(0 <= r['overall_coverage']['real_311'] <= 1)
+        for kind, row in r['by_type'].items():
+            lo, hi = row['actual_iqr_days']
+            self.assertLessEqual(lo, row['median_actual_days'], kind)
+            self.assertGreaterEqual(hi, row['median_actual_days'], kind)
 
 if __name__ == '__main__': unittest.main()

@@ -1,16 +1,16 @@
-# CivicSync: team checklist before the Dec 27 deadline
+# GridPulse: team checklist before the Dec 27 deadline
 
 Tick each box when done. Items marked **(blocks submission)** must be finished.
 
 ## A. Run the new code once (10 to 20 minutes)
 - [ ] Close Kiro's terminals (or restart Kiro), then open your own PowerShell window.
-- [ ] `cd C:\projects\CivicSync_AI_Mobile\CivicSync_3`
+- [ ] `cd C:\projects\GridPulse_AI_Mobile\GridPulse_3`
 - [ ] `..\.venv\Scripts\python.exe run_checks.py --zip`
 - [ ] Send `check_summary.txt` to Kiro so the Predict numbers can be added to the proposal and any failures fixed.
 - [ ] Delete leftovers: `Remove-Item -Recurse -Force proposal\_browser_profile, proposal\_sections, proposal\_preview, data\csb` and the broken partial download `data\csb.zip`.
 
 ## B. Eligibility and honesty (blocks submission)
-- [ ] With the Team Leader, confirm all project content was created for the Challenge after Aug 1, 2026 (including earlier CivicSync milestones). If not, settle eligibility before going further.
+- [ ] With the Team Leader, confirm all project content was created for the Challenge after Aug 1, 2026 (including earlier GridPulse milestones). If not, settle eligibility before going further.
 - [ ] Confirm the AI-assistance wording in References [9], [10] and Acknowledgements is accurate.
 
 ## C. People evidence (by Dec 25)
@@ -32,5 +32,5 @@ Tick each box when done. Items marked **(blocks submission)** must be finished.
 - [ ] Open the PDF and read every page. Check no text is cut off, all text is 12 point or larger, and no `[TEAM` text remains.
 
 ## F. Submit (by Dec 27, early)
-- [ ] Final PDF named clearly, for example `CivicSync_AI_<TeamName>.pdf`.
+- [ ] Final PDF named clearly, for example `GridPulse_AI_<TeamName>.pdf`.
 - [ ] Submit through the official portal before the deadline. Keep a copy of the confirmation.

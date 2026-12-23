@@ -1,10 +1,10 @@
 checked 2026-12-23 10:09:45
 browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
-pdf: c:\projects\CivicSync_AI_Mobile\CivicSync_3\proposal\CivicSync_AI_Proposal.pdf
+pdf: c:\projects\GridPulse_AI_Mobile\GridPulse_3\proposal\GridPulse_AI_Proposal.pdf
 pages: 11 (limit 11: title page + 10)
 size MB: 0.19 (limit 30)
 RESULT: OK
- 1 pages=1  CivicSync AI
+ 1 pages=1  GridPulse AI
  2 pages=1  Report once, know what happens next
  3 pages=1  Reduce uncertainty, not just ticket counts
  4 pages=1  One citizen journey in six stages
@@ -15,4 +15,4 @@ RESULT: OK
  9 pages=1  Roles, learning and support
 10 pages=1  Three more weeks, and the path to a real service
 11 pages=1  Sources, tools and help
-WROTE C:\projects\CivicSync_AI_Mobile\CivicSync_AI_source.zip  files=88  MB=0.40
+WROTE C:\projects\GridPulse_AI_Mobile\GridPulse_AI_source.zip  files=88  MB=0.40

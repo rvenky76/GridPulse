@@ -77,3 +77,57 @@ class MobileTests(unittest.TestCase):
    self.c.post(f"/api/crews/{c['id']}",json={'on_shift':False})
   self.assertIsNone(self.c.get(f"/api/reports/{r['id']}").json()['impact']['arrival_min'])
   self.assertEqual(self.c.post('/api/crews/NOPE',json={'on_shift':True}).status_code,404)
+ def test_my_current_location_resolves_to_intersection_and_gps(self):
+  r=self.c.post('/api/reports',json={'description':'No power on our street','location':'My current location'}).json()
+  self.assertNotEqual(r['location'].lower(),'my current location')
+  self.assertIsNotNone(r['lat']);self.assertIsNotNone(r['lon'])
+  g=self.c.get('/api/geocode?lat=38.6266&lon=-90.5202').json()
+  self.assertIn('Baxter',g['location'])
+ def test_typical_iqr_window_narrower_than_tail_bound(self):
+  id=self.report()['id']
+  r=self.c.post(f'/api/reports/{id}/update',json={'status':'Assessed'}).json()
+  self.assertIsNotNone(r['typical_estimate']);self.assertIsNotNone(r['estimate'])
+  self.assertGreaterEqual(r['typical_estimate'][0],r['estimate'][0])
+  self.assertLessEqual(r['typical_estimate'][1],r['estimate'][1])
+ def test_sms_low_bandwidth_ingestion(self):
+  res=self.c.post('/api/sms',json={'body':'Downed sparking power line @ Baxter Rd & Clayton Rd'}).json()
+  self.assertLessEqual(len(res['sms_reply']),160)
+  self.assertIn('911',res['sms_reply'])
+  self.assertEqual(res['report']['channel'],'sms')
+  self.assertGreaterEqual(len(self.c.get('/api/reports').json()),1)
+ def test_one_tap_neighbor_confirm_increases_impact(self):
+  base=self.c.post('/api/reports',json={'description':'Our whole block lost power','location':'Baxter Rd & Clayton Rd, Chesterfield','lat':38.6266,'lon':-90.5202}).json()
+  up=self.c.post(f"/api/reports/{base['id']}/confirm").json()
+  self.assertEqual(up['impact']['reports'],2)
+  self.assertEqual(up['impact']['households'],4)
+  self.assertGreater(up['impact']['score'],base['impact']['score'])
+ def test_deduplicated_updates_and_post_verification_lock(self):
+  id=self.report()['id']
+  r1=self.c.post(f'/api/reports/{id}/update',json={'status':'Assessed'}).json()
+  r2=self.c.post(f'/api/reports/{id}/update',json={'status':'Assessed'}).json()
+  self.assertEqual(r1['updates'],r2['updates'])
+  r3=self.c.post(f'/api/reports/{id}/update',json={'status':'In progress'}).json()
+  self.assertIsNotNone(r3['typical_estimate'])
+  self.c.post(f'/api/reports/{id}/update',json={'status':'Verified','verified':True})
+  self.c.post(f'/api/reports/{id}/feedback',json={'resolved':True,'rating':5,'comment':'Fixed fast!'})
+  self.assertEqual(self.c.post(f'/api/reports/{id}/update',json={'status':'Verified','verified':True}).status_code,400)
+ def test_photo_attachment_and_landmarks_typeahead(self):
+  lms=self.c.get('/api/landmarks').json()
+  self.assertGreaterEqual(len(lms),10)
+  r=self.c.post('/api/reports',json={'description':'Sparking wire on street','location':lms[0]['location'],'photo':'data:image/jpeg;base64,/9j/4AAQ','photo_label':'wire.jpg'}).json()
+  self.assertEqual(r['photo_label'],'wire.jpg')
+  self.assertTrue(r['photo'].startswith('data:image/'))
+ def test_one_click_demo_reset_endpoint(self):
+  res=self.c.post('/api/demo/reset').json()
+  self.assertTrue(res['ok'])
+  self.assertGreaterEqual(res['reports'],20)
+  self.assertGreaterEqual(res['active_incidents'],5)
+ def test_reopened_followup_resets_feedback_on_second_repair(self):
+  id=self.report()['id']
+  self.c.post(f'/api/reports/{id}/update',json={'status':'Verified','verified':True})
+  fb1=self.c.post(f'/api/reports/{id}/feedback',json={'resolved':False,'rating':2,'comment':'Still broken'}).json()
+  self.assertEqual(fb1['status'],'Follow-up');self.assertFalse(fb1['verified'])
+  second=self.c.post(f'/api/reports/{id}/update',json={'status':'Verified','verified':True}).json()
+  self.assertEqual(second['status'],'Verified');self.assertTrue(second['verified'])
+  self.assertIsNone(second['feedback'])
+  self.assertEqual(len(second['feedback_history']),1)

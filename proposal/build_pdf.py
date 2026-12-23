@@ -1,10 +1,10 @@
 """Print proposal.html to PDF with Microsoft Edge (headless) and check the competition limits.
-Run: python proposal/build_pdf.py   -> proposal/CivicSync_AI_Proposal.pdf and proposal/pdf_check.txt"""
+Run: python proposal/build_pdf.py   -> proposal/GridPulse_AI_Proposal.pdf and proposal/pdf_check.txt"""
 import re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).parent
-HTML, PDF, LOG = HERE / 'proposal.html', HERE / 'CivicSync_AI_Proposal.pdf', HERE / 'pdf_check.txt'
+HTML, PDF, LOG = HERE / 'proposal.html', HERE / 'GridPulse_AI_Proposal.pdf', HERE / 'pdf_check.txt'
 BROWSERS = [r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', r'C:\Program Files\Google\Chrome\Application\chrome.exe']
 exe = next(b for b in BROWSERS if Path(b).exists())
 if PDF.exists(): PDF.unlink()

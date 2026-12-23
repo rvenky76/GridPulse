@@ -20,6 +20,14 @@ def estimate(kind, history, elapsed):
     if len(remaining)<20: return None
     return (remaining[int(.1*(len(remaining)-1))],remaining[int(.9*(len(remaining)-1))])
 
+def estimate_iqr(kind, history, elapsed):
+    """Typical repair window: 25th to 75th percentile (interquartile range) of remaining durations."""
+    vals=history.get(kind,[])
+    if len(vals)<20 or elapsed>=vals[-1]: return None
+    remaining=[v for v in vals if v>elapsed]
+    if len(remaining)<20: return None
+    return (remaining[int(.25*(len(remaining)-1))],remaining[int(.75*(len(remaining)-1))])
+
 def timeline(case,history,proactive=True):
     end=case['duration']; events=[]
     def add(t,status,body): events.append(dict(minute=t,status=status,message=body))

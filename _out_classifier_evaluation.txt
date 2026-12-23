@@ -31,4 +31,4 @@ EXTERNAL TEST: st_louis_311_category_wording (30 texts, 10 incident types)
     Signal malfunction -> Signal outage        0.48  Traffic signals on flash
     Signal malfunction -> Signal outage        0.91  Traffic signal bulb out
 
-No volunteer reports yet. Add them to C:\projects\CivicSync_AI_Mobile\CivicSync_3\data\volunteer_reports.csv (columns: text,kind) and rerun.
+No volunteer reports yet. Add them to C:\projects\GridPulse\data\volunteer_reports.csv (columns: text,kind) and rerun.

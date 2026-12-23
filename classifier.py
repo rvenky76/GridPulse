@@ -50,8 +50,21 @@ def predict(text, category='Not sure'):
     order = sorted(range(len(classes)), key=lambda i: -probs[i])
     allowed = [i for i in order if SERVICE_OF[classes[i]] == category] or order
     best = allowed[0]; kind = classes[best]; confidence = float(probs[best])
-    conflict = order[0] != best and probs[order[0]] >= THRESHOLD
+    conflict = bool(order[0] != best and probs[order[0]] >= THRESHOLD)
     return dict(kind=kind, service=SERVICE_OF[kind], confidence=round(confidence, 3),
-                review=confidence < THRESHOLD or conflict, conflict=conflict,
+                review=bool(confidence < THRESHOLD or conflict), conflict=conflict,
                 alternatives=[dict(kind=classes[i], confidence=round(float(probs[i]), 3)) for i in order[:3]],
                 evidence=evidence(text, kind), model='TF-IDF + logistic regression')
+
+
+if __name__ == '__main__':
+    import json
+    samples = [
+        ('Sparking power line across Baxter Rd', 'Not sure'),
+        ('Large pothole on Oak Street near school', 'Not sure'),
+        ('The traffic light is completely dark', 'Not sure'),
+        ('No water coming from any tap', 'Not sure'),
+        ('Huge pothole in the road, my tire popped', 'Water services'),
+    ]
+    for text, cat in samples:
+        print(f'{text!r} [{cat}]\n  -> {json.dumps(predict(text, cat))}')

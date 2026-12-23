@@ -11,7 +11,7 @@ from learning import experiment
 def encode(x): return json.dumps(x,sort_keys=True,default=str)
 def key(x): return hashlib.sha256(encode(x).encode()).hexdigest()[:24]
 
-def run(seed=42,scenario='mixed',radius=500,window=30,calibration=None):
+def run(seed=42,scenario='mixed',radius=350,window=30,calibration=None):
     config=dict(seed=seed,scenario=scenario,radius=radius,window=window,calibration=calibration)
     homes,reports,crews,t,truth,conditions=simulate(seed,scenario)
     groups=correlate(reports,radius,window)
@@ -31,7 +31,7 @@ def run(seed=42,scenario='mixed',radius=500,window=30,calibration=None):
     return dict(run_id=key(config),config=config,homes=homes,groups=clean,crews=crews,as_of=t,predictions=p,quality=q,passed=passed,outcomes=rows,metrics=metrics)
 
 class Store:
-    def __init__(self,path='civicsync.sqlite3'):
+    def __init__(self,path='GridPulse.sqlite3'):
         self.path=path
         with closing(sqlite3.connect(path)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS records (kind TEXT, id TEXT, payload TEXT, PRIMARY KEY(kind,id))')

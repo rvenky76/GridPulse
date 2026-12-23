@@ -9,7 +9,7 @@ import re
 THEMES = {
  'slow or missing updates': (r"\b(no (one|body) (told|updated|called)|never (told|heard|updated)|no updates?|kept calling|had to call|called (\w+ )?(times|again)|waiting|took (too )?long|slow)\b",
                              'Send updates more often and say when the next one will come.'),
- 'not actually fixed': (r"\b(still (broken|there|out|not|leaking|dark|a problem)|not fixed|came back|again|marked (fixed|done|complete)|wasn'?t fixed)\b",
+ 'not actually fixed': (r"\b(still (broken|there|out|not|leaking|dark|a problem|flashing|stuck)|not fixed|(problem|issue|leak|pothole|outage) came back|broke again|out again|marked (fixed|done|complete)|wasn'?t fixed)\b",
                         'Check repairs before marking them verified; follow up on reopened reports first.'),
  'repeated or duplicate reports': (r"\b(reported (it )?(\w+ )?(times|twice|before|already)|same (problem|issue|pothole|light)|again and again|third time|second time)\b",
                                    'Link repeat reports to the open request and tell the citizen it is already known.'),

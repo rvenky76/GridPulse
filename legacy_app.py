@@ -4,8 +4,8 @@ from correlation import correlate
 from evaluation import evaluate
 from prediction import predict
 from simulation import simulate,validate
-st.set_page_config(page_title='CivicSync',layout='wide')
-st.title('CivicSync | Detect + Correlate + Predict + Communicate + Learn')
+st.set_page_config(page_title='GridPulse',layout='wide')
+st.title('GridPulse | Detect + Correlate + Predict + Communicate + Learn')
 st.caption('Synthetic prototype only. Crew arrival is not power restoration.')
 scenario=st.sidebar.selectbox('Scenario',['mixed','nearby','widespread','delayed','missing'])
 seed=st.sidebar.number_input('Random seed',0,9999,42)

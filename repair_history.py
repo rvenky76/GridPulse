@@ -16,6 +16,10 @@ FILE = Path(__file__).with_name('data') / 'repair_history_311.json'
 def real():
     if not FILE.exists(): return {}, None
     d = json.loads(FILE.read_text(encoding='utf-8'))
+    # For live app estimates, prefer the most recent full year in the 311 archive;
+    # evaluate_predict.py reads train vs test directly so holdout evaluation remains strictly separate.
+    if d.get('test') and d.get('test_year'):
+        return d.get('test', {}), d.get('test_year')
     return d.get('train', {}), d.get('train_year')
 
 @lru_cache(maxsize=None)
@@ -23,6 +27,6 @@ def history(service):
     """Return ({kind: sorted minutes}, {kind: source label}) for one service."""
     hist, year = real(); synth = train(service); out, source = {}, {}
     for kind in SERVICES[service]:
-        if len(hist.get(kind, [])) >= 20: out[kind] = hist[kind]; source[kind] = f'St. Louis 311 closures, {year}'
+        if len(hist.get(kind, [])) >= 20: out[kind] = sorted(hist[kind]); source[kind] = f'St. Louis 311 closures, {year}'
         else: out[kind] = synth[kind]; source[kind] = 'synthetic demo history'
     return out, source
